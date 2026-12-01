@@ -23,14 +23,18 @@ Workflow hay cần những giá trị có thể đổi: tên site, phiên bản 
 
 Bạn đã dùng nó mà không để ý: `PATH` cho terminal biết tìm lệnh ở đâu, `HOME` là thư mục nhà của bạn. Thử trên máy:
 
-```bash
+```powershell os=windows
+echo $env:USERPROFILE
+```
+
+```bash os=macos,linux
 echo $HOME
 ```
 
 **Đọc hiểu**
 
 - `$HOME`: bash thay `$HOME` bằng giá trị của biến `HOME` rồi mới chạy `echo`. Bạn thấy kiểu `/home/ten-ban` hoặc `/Users/ten-ban`.
-- Trong PowerShell trên Windows, biến môi trường đọc bằng `$env:TÊN`: chạy `echo $env:USERPROFILE`. Windows thường không có biến `HOME`, nên `$env:HOME` hay ra rỗng. PowerShell còn có biến riêng `$HOME`, cũng in thư mục nhà, ví dụ `C:\Users\ten-ban`.
+- PowerShell đọc biến môi trường bằng `$env:TÊN`. Windows thường không có biến `HOME` (nên `$env:HOME` hay ra rỗng), vì vậy tab Windows đọc `USERPROFILE`. PowerShell còn có biến riêng `$HOME`, cũng in thư mục nhà, ví dụ `C:\Users\ten-ban`.
 
 Trên runner, GitHub đặt sẵn nhiều biến, tên bắt đầu bằng `GITHUB_` hoặc `RUNNER_`: `GITHUB_SHA` (mã commit), `GITHUB_REPOSITORY` (tên repo), `RUNNER_OS` (`Linux`, `Windows`, `macOS`).
 

@@ -43,7 +43,12 @@ flowchart LR
 
 Thử xem exit code trên máy bạn. Đứng trong thư mục một repo Git bất kỳ (ví dụ repo portfolio đã clone), rồi hỏi Git về một file không có:
 
-```bash
+```powershell os=windows
+git ls-files --error-unmatch khong-co-file-nay
+echo $LASTEXITCODE
+```
+
+```bash os=macos,linux
 git ls-files --error-unmatch khong-co-file-nay
 echo $?
 ```
@@ -52,7 +57,7 @@ echo $?
 
 - `git ls-files` liệt kê các file Git đang theo dõi. `--error-unmatch` bảo nó **báo lỗi** nếu không tìm thấy file được hỏi. File `khong-co-file-nay` không có, nên Git in `error: pathspec 'khong-co-file-nay' did not match any file(s) known to git`.
 - `$?` là biến đặc biệt của bash, giữ exit code của lệnh **vừa chạy**. Bạn sẽ thấy `1`.
-- Trong **PowerShell**, dùng `echo $LASTEXITCODE` thay cho `echo $?`, cũng ra `1`. `$LASTEXITCODE` chỉ có giá trị sau khi chạy một **chương trình ngoài** như `git`, `node`, `npm`; lệnh có sẵn của PowerShell như `ls` (thật ra là `Get-ChildItem`) không đặt nó. Còn `$?` của PowerShell chỉ in `True`/`False`.
+- PowerShell giữ exit code trong `$LASTEXITCODE` (`$?` của PowerShell chỉ in `True`/`False`). `$LASTEXITCODE` chỉ có giá trị sau khi chạy một **chương trình ngoài** như `git`, `node`, `npm`; lệnh có sẵn của PowerShell như `ls` (thật ra là `Get-ChildItem`) không đặt nó.
 
 Mọi lệnh trong `run` đều theo luật này: test không qua, `curl -f` gặp lỗi HTTP, `grep` không tìm thấy chữ… đều trả về khác 0 và làm job đỏ. Chính nhờ vậy mà CI chặn được lỗi trước khi nó tới tay người dùng.
 
@@ -116,13 +121,13 @@ Nếu lỗi **không do code** (mạng chập chờn khi tải thứ gì đó, G
 - **actionlint** là công cụ kiểm tra file workflow (sai khóa, sai biểu thức, sai tên event). Nếu máy có Docker, chạy trong thư mục repo:
 
 ```bash
-docker run --rm -v "$(pwd):/repo" -w /repo rhysd/actionlint:1.7.12 -color
+docker run --rm -v "${PWD}:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 ```
 
 **Đọc hiểu**
 
 - `docker run --rm`: chạy công cụ trong một container rồi xóa container khi xong.
-- `-v "$(pwd):/repo"`: cho container thấy thư mục hiện tại tại đường dẫn `/repo`. Trong PowerShell, đổi `$(pwd)` thành `${PWD}`.
+- `-v "${PWD}:/repo"`: cho container thấy thư mục hiện tại tại đường dẫn `/repo`. `${PWD}` là thư mục hiện tại, chạy được cả trong PowerShell lẫn bash.
 - `-w /repo`: đứng ở `/repo` khi chạy. `rhysd/actionlint:1.7.12` là image của actionlint, ghi rõ phiên bản.
 - Không in gì nghĩa là không thấy lỗi. Không có Docker thì bỏ qua bước này, extension VS Code là đủ cho track.
 
