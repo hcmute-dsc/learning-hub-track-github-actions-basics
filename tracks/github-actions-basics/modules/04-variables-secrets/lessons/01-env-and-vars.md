@@ -2,7 +2,7 @@
 uid: 235a5b98-f404-4314-8f76-1a3cb7b4972b
 slug: env-and-vars
 title: "Biến môi trường và biến cấu hình (env, vars)"
-estimatedMinutes: 35
+estimatedMinutes: 30
 objectives:
   - "Khai báo env ở cấp workflow, job, step và biết biến nào thấy được ở đâu"
   - "Phân biệt $TEN (shell đọc lúc chạy) với ${{ env.TEN }} (GitHub thay trước khi chạy)"

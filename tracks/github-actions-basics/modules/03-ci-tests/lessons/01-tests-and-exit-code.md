@@ -2,7 +2,7 @@
 uid: 188e0e59-5a33-4920-b178-839a87d746ec
 slug: tests-and-exit-code
 title: "Một project Node nhỏ có test"
-estimatedMinutes: 40
+estimatedMinutes: 35
 objectives:
   - "Tạo một project Node nhỏ có package.json, code và test"
   - "Chạy npm test trên máy, đọc kết quả xanh và đỏ"

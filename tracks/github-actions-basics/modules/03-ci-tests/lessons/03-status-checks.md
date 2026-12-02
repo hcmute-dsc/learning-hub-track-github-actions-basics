@@ -2,7 +2,7 @@
 uid: c17d611c-b527-4c34-83e1-e72ad7825a51
 slug: status-checks
 title: "Status check và required check: chặn merge khi CI đỏ"
-estimatedMinutes: 35
+estimatedMinutes: 30
 objectives:
   - "Giải thích status check gắn vào đâu và đọc được tên của nó trên PR"
   - "Bật ruleset bắt buộc check test xanh trước khi merge vào main"

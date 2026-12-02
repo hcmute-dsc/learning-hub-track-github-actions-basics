@@ -2,7 +2,7 @@
 uid: 4ff4c990-3ccc-4972-bbbb-86e2d061341a
 slug: reusable-workflow
 title: "Reusable workflow: gọi cả một workflow như gọi hàm"
-estimatedMinutes: 40
+estimatedMinutes: 35
 objectives:
   - "Viết một workflow có on: workflow_call nhận input"
   - "Gọi nó từ workflow khác bằng uses ở cấp job, kể cả trong matrix"
@@ -15,7 +15,7 @@ terms: [reusable workflow, workflow_call, caller, input, output, DRY]
 
 # Reusable workflow: gọi cả một workflow như gọi hàm
 
-> **Chương nâng cao.** Chương 6 và 7 có thể học sau chương 5, khi bạn đã quen viết workflow. Dự án cuối (chương 8) cần cả hai chương này.
+> **Chương trung cấp.** Chương 5–8 là phần trung cấp của track. Dự án cuối (chương 8) cần cả chương 6 và 7, nên học hết hai chương này trước khi làm dự án.
 
 Repo của bạn giờ có `ci.yml`, `report.yml`, `deploy-demo.yml`, và cả ba đều lặp lại cùng một đoạn: checkout → setup-node → `npm ci` → `npm test`. Muốn đổi cách cài (ví dụ thêm cache) là phải sửa ba chỗ, sót một chỗ là ba workflow chạy ba kiểu. Lập trình viên gọi nguyên tắc tránh điều này là **DRY** (*Don't Repeat Yourself*, *đừng lặp lại chính mình*).
 

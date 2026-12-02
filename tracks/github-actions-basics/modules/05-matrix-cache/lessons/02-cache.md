@@ -2,7 +2,7 @@
 uid: 6c589edd-777e-4828-8225-9e6649e5eaba
 slug: cache
 title: "Cache: đừng tải lại thứ đã tải"
-estimatedMinutes: 40
+estimatedMinutes: 30
 objectives:
   - "Giải thích cache nằm ở đâu, được khôi phục và lưu lúc nào"
   - "Bật cache npm bằng setup-node, và tự viết actions/cache với key và restore-keys"

@@ -2,7 +2,7 @@
 uid: aedd9203-e9a2-4135-930d-0bf6e2535110
 slug: what-is-actions
 title: "GitHub Actions là gì, chuyện gì xảy ra khi bạn push"
-estimatedMinutes: 25
+estimatedMinutes: 15
 objectives:
   - "Giải thích được event, workflow, job, step, runner và action bằng lời của mình"
   - "Kể lại từng bước GitHub làm từ lúc bạn push tới lúc thấy dấu tick xanh"

@@ -2,7 +2,7 @@
 uid: eb6dd51c-36dd-416d-bc65-a29a1d30e54a
 slug: environments
 title: "Environments: deploy có người duyệt"
-estimatedMinutes: 35
+estimatedMinutes: 30
 objectives:
   - "Giải thích environment là gì và vì sao secret của nó an toàn hơn secret của repo"
   - "Tạo environment production có required reviewers và giới hạn nhánh"

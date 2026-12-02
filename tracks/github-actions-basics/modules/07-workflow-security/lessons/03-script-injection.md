@@ -2,7 +2,7 @@
 uid: 3d7bb23b-ac9d-4369-8e91-8d3111da2495
 slug: script-injection
 title: "Script injection và danh sách tự kiểm tra"
-estimatedMinutes: 40
+estimatedMinutes: 30
 objectives:
   - "Giải thích vì sao chèn ${{ github.event... }} thẳng vào run biến chữ của người lạ thành lệnh"
   - "Sửa bằng cách đưa dữ liệu qua env, và dùng actionlint để phát hiện"

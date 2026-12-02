@@ -2,7 +2,7 @@
 uid: 6be66865-e713-4adc-94ea-c119b166b017
 slug: marketplace-safely
 title: "Dùng action trên Marketplace an toàn: ghim commit SHA"
-estimatedMinutes: 35
+estimatedMinutes: 25
 objectives:
   - "Đánh giá một action trên Marketplace trước khi dùng"
   - "Giải thích vì sao tag có thể bị dời, và ghim action bằng commit SHA đầy đủ"

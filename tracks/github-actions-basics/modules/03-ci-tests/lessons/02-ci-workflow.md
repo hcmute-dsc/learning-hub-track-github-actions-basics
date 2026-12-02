@@ -2,7 +2,7 @@
 uid: 560599e5-f8f5-4d63-9d50-0166b7db0381
 slug: ci-workflow
 title: "Workflow CI: chạy test trên mỗi pull request"
-estimatedMinutes: 40
+estimatedMinutes: 35
 objectives:
   - "Viết workflow cài Node, cài thư viện bằng npm ci và chạy npm test"
   - "Phân biệt npm ci với npm install, và giải thích vì sao CI dùng npm ci"
