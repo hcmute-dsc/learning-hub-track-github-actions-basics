@@ -2,7 +2,7 @@ Làm các bước dưới đây **một lần**, trước bài học đầu tiê
 
 ## 1. Chuẩn bị chung
 
-**Terminal.** Trên Windows, track này dùng **PowerShell** (mở Start, gõ "PowerShell"). macOS và Linux dùng **Terminal**. Lệnh nào khác nhau giữa hai loại, bài học sẽ ghi cả hai.
+**Terminal.** Trên Windows, track này dùng **PowerShell** (mở Start, gõ "PowerShell"). macOS và Linux dùng **Terminal**. Lệnh nào khác nhau giữa hai loại, bài học hiện thành các tab **Windows / macOS / Linux**: chọn tab đúng máy bạn rồi chép lệnh.
 
 **Git.**
 
@@ -28,7 +28,6 @@ git config --global user.email "email-github-cua-ban@example.com"
 | xem exit code của lệnh vừa chạy | `echo $?` | `echo $LASTEXITCODE` |
 | đọc biến môi trường | `echo $HOME` | `echo $env:USERPROFILE` |
 | đặt biến môi trường | `export X=1` | `$env:X = "1"` |
-| thư mục hiện tại trong lệnh `docker -v` | `"$(pwd):/repo"` | `"${PWD}:/repo"` |
 | gọi HTTP | `curl` | `curl.exe` (gõ `curl` sẽ ra lệnh khác) |
 
 Lệnh trong khối `yaml` của bài học chạy trên **runner Linux** của GitHub, không chạy trên máy bạn, nên luôn viết kiểu bash, kể cả khi bạn dùng Windows.

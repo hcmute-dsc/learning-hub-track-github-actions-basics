@@ -130,7 +130,7 @@ Khi không chắc: cứ đưa qua `env`. Không bao giờ thừa.
 actionlint (chương 1) nhận ra mẫu này. Chạy nó trên workflow ở mục 2:
 
 ```bash
-docker run --rm -v "$(pwd):/repo" -w /repo rhysd/actionlint:1.7.12 -color
+docker run --rm -v "${PWD}:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 ```
 
 ```text
