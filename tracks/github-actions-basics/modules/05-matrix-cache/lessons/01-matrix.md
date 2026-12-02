@@ -2,7 +2,7 @@
 uid: 163ea4c8-e0a9-4f70-9750-df4c1ac6abc6
 slug: matrix
 title: "Matrix: một job, nhiều phiên bản"
-estimatedMinutes: 35
+estimatedMinutes: 25
 objectives:
   - "Giải thích matrix nhân một job thành nhiều job chạy song song thế nào"
   - "Chạy test trên ba phiên bản Node bằng strategy.matrix"
@@ -65,6 +65,8 @@ jobs:
 - Dùng nó ở cả `name` của step (để log dễ đọc) và input `node-version` của `setup-node`.
 
 Vì sao 22, 24, 26? Node.js ra bản số chẵn làm **LTS** (*Long-Term Support*, *hỗ trợ dài hạn*): được sửa lỗi bảo mật trong nhiều năm, nên các công ty dùng bản LTS. Xem bản nào còn được hỗ trợ ở [nodejs.org/en/about/previous-releases](https://nodejs.org/en/about/previous-releases).
+
+> **Lưu ý:** Node 22 hết hỗ trợ (*end of life*) vào tháng 4/2027. Sau ngày đó, bỏ `22` khỏi danh sách và dùng các bản LTS còn được hỗ trợ. Cách viết matrix không đổi.
 
 Push lên một nhánh, mở PR: mục kiểm tra có **3 check** `CI / test (22) (pull_request)`, `CI / test (24) ...`, `CI / test (26) ...`. Log của Node 22 trông hơi khác (dòng bắt đầu bằng `#` thay vì `ℹ`): bản Node cũ in kết quả kiểu khác khi không chạy trong terminal thật. Không sao, chỉ cần nhìn `pass` và `fail`.
 

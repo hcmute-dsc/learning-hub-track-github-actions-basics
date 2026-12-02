@@ -2,7 +2,7 @@
 uid: 4596b42c-d12a-4a6d-82f6-3f41021ec856
 slug: composite-action
 title: "Composite action: gom vài step thành một"
-estimatedMinutes: 35
+estimatedMinutes: 25
 objectives:
   - "Viết một composite action trong thư mục .github/actions/ với file action.yml"
   - "Dùng nó như một step, truyền input vào"

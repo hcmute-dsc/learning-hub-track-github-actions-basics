@@ -2,7 +2,7 @@
 uid: 178adbf7-679b-439e-af48-2f7ae7ca5da2
 slug: permissions-token
 title: "GITHUB_TOKEN và permissions tối thiểu"
-estimatedMinutes: 40
+estimatedMinutes: 30
 objectives:
   - "Giải thích GITHUB_TOKEN là gì, sống bao lâu, mở được gì"
   - "Ghi permissions ở cấp workflow và cấp job theo nguyên tắc quyền tối thiểu"
@@ -15,7 +15,7 @@ terms: [GITHUB_TOKEN, least privilege, OIDC, gh]
 
 # GITHUB_TOKEN và permissions tối thiểu
 
-> **Chương nâng cao.** Có thể học sau chương 5, nhưng hãy học trước khi làm dự án cuối: dự án cuối được chấm theo danh sách tự kiểm tra của chương này.
+> **Chương trung cấp.** Hãy học chương này trước khi làm dự án cuối: dự án cuối được chấm theo danh sách tự kiểm tra của chương này.
 
 Workflow của bạn chạy code với quyền ghi lên repo, lên GitHub Pages, lên PR. Kẻ xấu chiếm được workflow là chiếm được những quyền đó. Chương này gom các quy tắc an toàn bạn đã dùng rải rác từ chương 2, giải thích **vì sao**, và thêm những lỗ hổng hay gặp nhất.
 

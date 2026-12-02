@@ -2,7 +2,7 @@
 uid: 68b5b454-1d12-4584-a63d-d60d1d1486be
 slug: secrets
 title: "Secrets: giữ bí mật trong workflow"
-estimatedMinutes: 40
+estimatedMinutes: 30
 objectives:
   - "Kể được đường đi của một secret: từ lúc bạn nhập tới lúc runner dùng, và vì sao log hiện ***"
   - "Tạo secret và đưa vào step qua env đúng cách"

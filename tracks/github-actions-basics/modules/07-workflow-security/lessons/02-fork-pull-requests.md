@@ -2,7 +2,7 @@
 uid: 4d6cb8f0-571e-4d6f-b34b-f0e931f7601a
 slug: fork-pull-requests
 title: "PR từ fork, pull_request và pull_request_target"
-estimatedMinutes: 35
+estimatedMinutes: 20
 objectives:
   - "Giải thích vì sao PR từ fork không có secret và chỉ có token đọc"
   - "So sánh pull_request với pull_request_target: chạy code nào, có quyền gì"

@@ -2,7 +2,7 @@
 uid: 4f3bd2aa-b184-4a40-9a05-654091d2b8ba
 slug: first-workflow
 title: "Viết workflow đầu tiên"
-estimatedMinutes: 35
+estimatedMinutes: 30
 objectives:
   - "Đọc được cú pháp YAML cơ bản: khóa, giá trị, danh sách, thụt lề"
   - "Viết workflow chạy mỗi lần push và xem kết quả trong tab Actions"

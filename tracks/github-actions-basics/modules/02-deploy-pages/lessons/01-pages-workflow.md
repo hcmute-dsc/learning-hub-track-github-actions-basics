@@ -2,7 +2,7 @@
 uid: 5ee46da1-4499-479e-876d-990f06cdeba9
 slug: pages-workflow
 title: "Deploy portfolio bằng actions/deploy-pages"
-estimatedMinutes: 40
+estimatedMinutes: 35
 objectives:
   - "Bật GitHub Pages với nguồn là GitHub Actions"
   - "Viết workflow đóng gói và deploy portfolio mỗi lần push lên main"

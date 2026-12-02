@@ -2,7 +2,7 @@
 uid: 48bb8d96-def8-4c04-a22a-702d5de27c6f
 slug: artifacts
 title: "Artifact: chuyển file giữa các job"
-estimatedMinutes: 35
+estimatedMinutes: 30
 objectives:
   - "Upload một file thành artifact và tải nó ở job khác hoặc trên trang lần chạy"
   - "Dùng if: always() để vẫn lưu báo cáo khi test đỏ"

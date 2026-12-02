@@ -28,5 +28,5 @@
 
 ## Track liên quan
 
-- [GitHub Actions và Docker: từ portfolio đến pipeline](https://learn.hcmute-dsc.io.vn/tracks/actions-docker): chương 1–2 và phần bảo mật của track này lấy từ đó; track kia đi tiếp sang Docker, Docker Compose và đẩy image lên GHCR.
-- [Tự động hoá với Discord](https://learn.hcmute-dsc.io.vn/tracks/discord-webhook-automation): dùng secrets và workflow chạy theo lịch để gửi tin vào Discord.
+- [GitHub Actions và Docker: từ portfolio đến pipeline](/tracks/actions-docker): chương 1–2 và phần bảo mật của track này lấy từ đó; track kia đi tiếp sang Docker, Docker Compose và đẩy image lên GHCR.
+- [Tự động hoá với Discord](/tracks/discord-webhook-automation): dùng secrets và workflow chạy theo lịch để gửi tin vào Discord.

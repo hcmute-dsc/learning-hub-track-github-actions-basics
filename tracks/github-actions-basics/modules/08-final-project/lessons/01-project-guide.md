@@ -2,7 +2,7 @@
 uid: 1cf01727-69ab-48ff-9ebd-7580e76c38bd
 slug: project-guide
 title: "Hướng dẫn dự án cuối: pipeline CI/CD cho repo của bạn"
-estimatedMinutes: 35
+estimatedMinutes: 20
 objectives:
   - "Ráp các phần của 7 chương thành một pipeline CI/CD cho một repo của chính bạn"
   - "Viết README mô tả pipeline, có badge và bằng chứng"
