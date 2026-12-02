@@ -7,7 +7,7 @@ Repo nội dung của **một track** trên [HCMUTE DSC Learning Hub](https://le
 ```
 tracks/github-actions-basics/        # đúng MỘT thư mục, tên = slug của track
   track.yaml                 # thông tin track + danh sách chương
-  docs/setup.md              # tuỳ chọn: trang "Cài đặt" (cài công cụ, tự kiểm tra bài)
+  docs/setup.md              # tuỳ chọn: trang "Chuẩn bị máy" (cài công cụ, tự kiểm tra bài)
   docs/resources.md          # tuỳ chọn: trang "Tài liệu thêm"
   glossary.yaml              # tuỳ chọn: trang "Từ vựng" (chữ tiếng Anh, chữ đầy đủ, nghĩa đen)
   assets/                    # ảnh (≤ 500 KB/ảnh)

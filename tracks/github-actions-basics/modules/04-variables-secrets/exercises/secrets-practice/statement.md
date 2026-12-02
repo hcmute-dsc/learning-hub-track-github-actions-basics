@@ -1,6 +1,6 @@
-Làm lại ba workflow của chương 4 trong repo `diem-trung-binh`: `env-demo.yml`, `secret-demo.yml`, `deploy-demo.yml`. Đánh dấu từng mục khi xong.
+Làm lại ba workflow của [chương 4](../../lessons/01-env-and-vars.md) trong repo `diem-trung-binh`: `env-demo.yml`, `secret-demo.yml`, `deploy-demo.yml`. Đánh dấu từng mục khi xong.
 
-Vì ruleset ở chương 3, mỗi workflow mới phải vào `main` qua pull request. Gộp cả ba vào một PR cũng được.
+Vì ruleset ở [chương 3](../../../03-ci-tests/lessons/03-status-checks.md), mỗi workflow mới phải vào `main` qua pull request. Gộp cả ba vào một PR cũng được.
 
 **Chỉ dùng giá trị giả** cho mọi secret trong bài này (`gia-tri-gia-123456`, `token-gia-cho-prod`). Không bao giờ thử masking với token thật.
 

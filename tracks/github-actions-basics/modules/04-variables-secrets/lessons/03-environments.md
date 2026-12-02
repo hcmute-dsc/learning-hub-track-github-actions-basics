@@ -15,7 +15,7 @@ terms: [staging, production, protection rule, required reviewers]
 
 # Environments: deploy có người duyệt
 
-Ở chương 2, job deploy có dòng `environment: github-pages`. Bài này giải thích environment là gì, và dùng nó để **bắt người duyệt** trước khi deploy.
+Ở [chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md), job deploy có dòng `environment: github-pages`. Bài này giải thích environment là gì, và dùng nó để **bắt người duyệt** trước khi deploy.
 
 ## 1. Environment là gì
 
@@ -111,13 +111,13 @@ jobs:
 
 **Đọc hiểu**
 
-- Job `test` giống CI chương 3. Job `deploy` có `needs: test`: test đỏ thì không deploy (chương 2).
+- Job `test` giống CI [chương 3](../../03-ci-tests/lessons/02-ci-workflow.md). Job `deploy` có `needs: test`: test đỏ thì không deploy ([chương 2](../../02-deploy-pages/lessons/02-link-check.md)).
 - `environment: production`: job này vào environment `production`, nên phải qua protection rules, và mới đọc được secret của environment đó.
-- `secrets.DEPLOY_TOKEN`: lấy từ environment, đưa vào step qua `env:` như bài trước. In độ dài, không in giá trị.
+- `secrets.DEPLOY_TOKEN`: lấy từ environment, đưa vào step qua `env:` như [bài trước](02-secrets.md#3-dùng-secret-đúng-cách-qua-env). In độ dài, không in giá trị.
 
 ## 4. Chạy và duyệt
 
-Merge workflow vào `main` (qua PR, vì ruleset chương 3), rồi tab **Actions** → **Deploy demo** → **Run workflow**:
+Merge workflow vào `main` (qua PR, vì ruleset [chương 3](../../03-ci-tests/lessons/03-status-checks.md)), rồi tab **Actions** → **Deploy demo** → **Run workflow**:
 
 1. Job `test` chạy, xanh.
 2. Job `deploy` hiện **Waiting**, trang lần chạy có khung vàng **Review deployments**.
@@ -159,7 +159,7 @@ Quy trình hay gặp: merge vào `main` → tự deploy lên **staging** → nh�
 | Không có nút Approve | Bạn chưa có trong Required reviewers, hoặc **Prevent self-review** đang bật | Sửa trong Settings → Environments → `production` |
 | `Branch "..." is not allowed to deploy to production due to environment protection rules.` | Luật nhánh chỉ cho `main` | Chạy từ `main` |
 | `Có token deploy: 0 ký tự` | Secret tạo ở repo thay vì environment, hoặc sai tên | Tạo lại trong **Environment secrets** |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

@@ -15,7 +15,7 @@ terms: [Marketplace, tag, commit SHA, pin, supply chain, Dependabot]
 
 # Dùng action trên Marketplace an toàn: ghim commit SHA
 
-Hai bài trước bạn tự viết thứ để dùng lại. Nhưng phần lớn action bạn dùng là của **người khác**: `actions/checkout`, `lycheeverse/lychee-action`… GitHub **Marketplace** (*chợ*: [github.com/marketplace?type=actions](https://github.com/marketplace?type=actions)) có hàng chục nghìn action như vậy. Bài này dạy chọn và dùng chúng mà không mở cửa cho kẻ xấu.
+[Hai bài trước](01-reusable-workflow.md) bạn tự viết thứ để dùng lại. Nhưng phần lớn action bạn dùng là của **người khác**: `actions/checkout`, `lycheeverse/lychee-action`… GitHub **Marketplace** (*chợ*: [github.com/marketplace?type=actions](https://github.com/marketplace?type=actions)) có hàng chục nghìn action như vậy. Bài này dạy chọn và dùng chúng mà không mở cửa cho kẻ xấu.
 
 ## 1. Bản chất: `uses:` là chạy code của người lạ, kèm chìa khóa của bạn
 
@@ -69,7 +69,7 @@ flowchart LR
 **Đọc hiểu**
 
 - `@3d3c42e5…`: đủ **40 ký tự**. SHA rút gọn (7 ký tự) không được chấp nhận.
-- `# v7.0.1`: chú thích, GitHub bỏ qua. Nó giúp người đọc và giúp Dependabot (mục 5) biết đang dùng bản nào.
+- `# v7.0.1`: chú thích, GitHub bỏ qua. Nó giúp người đọc và giúp Dependabot ([mục 5](#5-dependabot-tự-cập-nhật-các-sha-đã-ghim)) biết đang dùng bản nào.
 
 Tìm SHA của một tag:
 
@@ -89,7 +89,7 @@ git ls-remote https://github.com/actions/checkout "refs/tags/v7.0.1" "refs/tags/
 - Hỏi riêng `refs/tags/v7.0.1` (không có dòng `^{}`) thì không bao giờ thấy dòng thứ hai, nên dễ chép nhầm SHA của tag annotated.
 - Cách khác: trang **Releases** của repo action → bấm vào bản phát hành → mã commit hiện cạnh tag.
 
-Nên ghim SHA với action nào? Ít nhất là mọi action **bên thứ ba** (không phải `actions/` hay của chính bạn). Nhiều tổ chức ghim **tất cả**, và GitHub cho phép organization bật luật bắt buộc ghim SHA. Từ chương 7, track này ghim SHA cho action bên thứ ba trong ví dụ.
+Nên ghim SHA với action nào? Ít nhất là mọi action **bên thứ ba** (không phải `actions/` hay của chính bạn). Nhiều tổ chức ghim **tất cả**, và GitHub cho phép organization bật luật bắt buộc ghim SHA. Từ [chương 7](../../07-workflow-security/lessons/01-permissions-token.md), track này ghim SHA cho action bên thứ ba trong ví dụ.
 
 ## 5. Dependabot: tự cập nhật các SHA đã ghim
 
@@ -115,7 +115,7 @@ updates:
 **Đọc hiểu**
 
 - `version: 2`: phiên bản định dạng file, luôn là 2.
-- Mục thứ nhất: theo dõi action. Với `github-actions`, thư mục `"/"` (gốc repo) nghĩa là các file trong `.github/workflows/`. Action dùng **bên trong** composite action của bạn (bài 2) nằm ở chỗ khác, nên thêm `"/.github/actions/*"`: dấu `*` là "mọi thư mục con", tức mọi action trong `.github/actions/`. Có nhiều thư mục thì dùng khóa `directories` (số nhiều) với một danh sách.
+- Mục thứ nhất: theo dõi action. Với `github-actions`, thư mục `"/"` (gốc repo) nghĩa là các file trong `.github/workflows/`. Action dùng **bên trong** composite action của bạn ([bài 2](02-composite-action.md)) nằm ở chỗ khác, nên thêm `"/.github/actions/*"`: dấu `*` là "mọi thư mục con", tức mọi action trong `.github/actions/`. Có nhiều thư mục thì dùng khóa `directories` (số nhiều) với một danh sách.
 - Mục thứ hai: theo dõi thư viện npm trong `package.json` ở gốc repo. Chỉ một thư mục thì dùng `directory` (số ít).
 - `interval: weekly`: kiểm tra mỗi tuần.
 - File này không phải workflow, không nằm trong `workflows/`.
@@ -141,7 +141,7 @@ Sau vụ `tj-actions` năm 2025, nhiều công ty bắt buộc ghim SHA cho mọ
 | --- | --- | --- |
 | `Unable to resolve action ..., unable to find version ...` | SHA gõ sai, thiếu ký tự, hoặc không thuộc repo đó | Chạy lại `git ls-remote`, chép đủ 40 ký tự |
 | Dependabot không mở PR nào | File sai chỗ/sai tên, hoặc mọi thứ đã mới nhất | File phải là `.github/dependabot.yml`; xem tab **Actions** → **Dependabot Updates**: log có `No update needed` là mọi thứ đã mới nhất |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

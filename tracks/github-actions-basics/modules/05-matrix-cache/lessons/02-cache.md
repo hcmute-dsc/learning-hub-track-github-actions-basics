@@ -15,7 +15,7 @@ terms: [cache, cache key, hash, cache hit, cache miss, restore-keys]
 
 # Cache: đừng tải lại thứ đã tải
 
-Chương 1: runner bị xóa sau mỗi job. Vì vậy mỗi lần chạy, `npm ci` lại tải toàn bộ thư viện từ internet. Project thật có vài trăm thư viện, mỗi lần tải mất cả phút. **Cache** (*bộ nhớ đệm*: chỗ cất tạm thứ hay dùng để lần sau lấy nhanh) giải quyết việc này.
+[Chương 1](../../01-actions-basics/lessons/01-what-is-actions.md#3-runner-khác-máy-của-bạn-ở-đâu): runner bị xóa sau mỗi job. Vì vậy mỗi lần chạy, `npm ci` lại tải toàn bộ thư viện từ internet. Project thật có vài trăm thư viện, mỗi lần tải mất cả phút. **Cache** (*bộ nhớ đệm*: chỗ cất tạm thứ hay dùng để lần sau lấy nhanh) giải quyết việc này.
 
 ## 1. Bản chất: cache là tủ gửi đồ có số
 
@@ -42,7 +42,7 @@ Hai từ bạn sẽ đọc trong log: **cache hit** (*trúng cache*: tìm thấy
 
 Câu hỏi then chốt: key nên là gì? Nếu key luôn là `npm-cache`, lần đầu lưu xong thì key đó **không bao giờ** được lưu lại, kể cả khi bạn thêm thư viện mới. Cache sẽ cũ mãi.
 
-Cái quyết định "thư viện nào được cài" là **lockfile** (chương 3). Vậy key nên **đổi khi lockfile đổi**. Cách làm: lấy **hash** (*mã băm*, *dấu vân tay* của file) của lockfile.
+Cái quyết định "thư viện nào được cài" là **lockfile** ([chương 3](../../03-ci-tests/lessons/02-ci-workflow.md#2-npm-ci-khác-npm-install-ở-đâu)). Vậy key nên **đổi khi lockfile đổi**. Cách làm: lấy **hash** (*mã băm*, *dấu vân tay* của file) của lockfile.
 
 - Hash là một chuỗi tính ra từ nội dung file, ví dụ `a1b2c3…`.
 - Cùng nội dung → cùng hash. Đổi **một ký tự** → hash khác hẳn.
@@ -97,14 +97,14 @@ Cache hit occurred on the primary key node-cache-Linux-x64-npm-eb8dace7…, not 
 - `npm cache is not found`: **miss**, chưa có ngăn nào mang key này.
 - `Cache saved with the key: …`: step **Post** (chạy ở cuối job) cất ngăn mới.
 - `Cache restored from key: …`: **hit**, đã lấy đồ ra.
-- `not saving cache`: key đã có ngăn, không ghi đè (mục 1).
+- `not saving cache`: key đã có ngăn, không ghi đè ([mục 1](#1-bản-chất-cache-là-tủ-gửi-đồ-có-số)).
 - Key **không** chứa phiên bản Node, nên ba job của matrix dùng **chung một ngăn**. Trong lần chạy thử, job Node 24 xong trước và lưu cache; job 22 và 26 chạy sau một chút đã trúng luôn ngăn đó ngay trong lần chạy đầu. Với `~/.npm` thì không sao, vì thư viện tải về không phụ thuộc phiên bản Node.
 
 Project `diem-trung-binh` chưa có thư viện nào nên cache rất nhỏ và bạn khó thấy nhanh hơn. Với project thật, thời gian `npm ci` có thể giảm từ cả phút xuống vài giây.
 
 ## 4. Tự viết: `actions/cache`
 
-Với công cụ không có sẵn tùy chọn cache, dùng `actions/cache`. Viết lại đúng việc ở mục 3 để thấy từng phần:
+Với công cụ không có sẵn tùy chọn cache, dùng `actions/cache`. Viết lại đúng việc ở [mục 3](#3-cách-dễ-cache-npm-của-setup-node) để thấy từng phần:
 
 ```yaml
       - uses: actions/setup-node@v7
@@ -126,7 +126,7 @@ Với công cụ không có sẵn tùy chọn cache, dùng `actions/cache`. Vi�
 
 - `path: ~/.npm`: thư mục cần cất và khôi phục.
 - `key: npm-${{ runner.os }}-${{ hashFiles(...) }}`: key có 3 phần: chữ `npm`, hệ điều hành (`Linux`), hash của lockfile. Ví dụ thật: `npm-Linux-9f86d08188…`.
-  - Có `runner.os` vì thư viện tải trên Linux có thể không dùng được trên Windows (matrix nhiều hệ điều hành ở bài trước).
+  - Có `runner.os` vì thư viện tải trên Linux có thể không dùng được trên Windows (matrix nhiều hệ điều hành ở [bài trước](01-matrix.md#3-hai-chiều-bảng-tổ-hợp)).
   - `hashFiles('**/package-lock.json')`: hàm của GitHub, tính hash của mọi file `package-lock.json` trong repo.
 - **restore-keys** (*các khóa khôi phục dự phòng*): khi key chính miss, GitHub tìm ngăn có key **bắt đầu bằng** `npm-Linux-` (ngăn mới nhất). Lấy đồ cũ còn hơn không có gì: `npm ci` chỉ phải tải phần thư viện mới. Trường hợp này gọi là **partial hit** (*trúng một phần*); output `cache-hit` vẫn là `false`, nên cuối job vẫn lưu ngăn mới với key chính.
 
@@ -146,7 +146,7 @@ Với công cụ không có sẵn tùy chọn cache, dùng `actions/cache`. Vi�
 
 | Nghĩ sai | Thật ra |
 | --- | --- |
-| "Cache là để giữ kết quả cho job sau dùng." | Cache để **tăng tốc**, có thể mất bất cứ lúc nào. Muốn chuyển file chắc chắn giữa các job thì dùng **artifact** (bài sau). |
+| "Cache là để giữ kết quả cho job sau dùng." | Cache để **tăng tốc**, có thể mất bất cứ lúc nào. Muốn chuyển file chắc chắn giữa các job thì dùng **artifact** ([bài sau](03-artifacts.md)). |
 | "Key cố định cho đơn giản." | Key cố định thì cache không bao giờ cập nhật. Luôn đưa hash của lockfile vào key. |
 | "Cache cả `node_modules/` cho nhanh nhất." | `npm ci` xóa `node_modules/` trước khi cài, nên cache nó vô ích; hơn nữa nó phụ thuộc phiên bản Node. Cache `~/.npm`. |
 | "Cache bí mật cũng được, đằng nào cũng ở GitHub." | Đừng cất secret hay token vào cache. |
@@ -161,7 +161,7 @@ Với công cụ không có sẵn tùy chọn cache, dùng `actions/cache`. Vi�
 | --- | --- | --- |
 | setup-node báo không tìm thấy lockfile (`Dependencies lock file is not found`) | Thiếu `package-lock.json` hoặc nằm ở thư mục con | Commit lockfile; nếu ở thư mục con, thêm input `cache-dependency-path` trỏ tới nó |
 | Lần nào cũng miss | Key có thứ thay đổi mỗi lần (ví dụ `github.sha`), hoặc job đỏ nên không lưu | Chỉ để trong key những thứ quyết định nội dung cache; cho job xanh một lần |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

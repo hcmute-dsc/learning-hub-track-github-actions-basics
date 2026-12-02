@@ -98,7 +98,7 @@ flowchart TD
 ```
 
 - Một repo có thể có **nhiều workflow** (nhiều file).
-- Một workflow có **một hoặc nhiều job**. Mặc định các job chạy **song song**, mỗi job trên một runner **riêng**. Muốn job này chờ job kia, chương 2 sẽ dùng `needs`.
+- Một workflow có **một hoặc nhiều job**. Mặc định các job chạy **song song**, mỗi job trên một runner **riêng**. Muốn job này chờ job kia, [chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md) sẽ dùng `needs`.
 - Một job có **nhiều step**, chạy **lần lượt** trên **cùng một máy**. Step sau thấy được file mà step trước tạo ra.
 
 ## 5. Sai lầm thường gặp
@@ -106,8 +106,8 @@ flowchart TD
 | Nghĩ sai | Thật ra |
 | --- | --- |
 | "Runner có sẵn code của mình." | Runner trống trơn. Thiếu step `actions/checkout` thì lệnh nào đọc file cũng báo `No such file or directory`. |
-| "Lần chạy trước đã cài thư viện rồi, lần này khỏi cài." | Máy cũ đã bị xóa. Mỗi lần chạy phải cài lại (chương 5 dùng cache để việc này nhanh hơn). |
-| "Hai job trong một workflow dùng chung file." | Mỗi job một máy riêng. Muốn chuyển file giữa job thì dùng artifact (chương 5). |
+| "Lần chạy trước đã cài thư viện rồi, lần này khỏi cài." | Máy cũ đã bị xóa. Mỗi lần chạy phải cài lại ([chương 5](../../05-matrix-cache/lessons/02-cache.md) dùng cache để việc này nhanh hơn). |
+| "Hai job trong một workflow dùng chung file." | Mỗi job một máy riêng. Muốn chuyển file giữa job thì dùng artifact ([chương 5](../../05-matrix-cache/lessons/03-artifacts.md)). |
 | "GitHub Actions chạy trên máy mình." | Chạy trên máy của GitHub. Máy bạn tắt cũng không sao. |
 
 ## 6. Ngoài thực tế
@@ -124,11 +124,11 @@ Quy trình thường ngày của một lập trình viên: tạo nhánh → comm
 | Thắc mắc | Gợi ý |
 | --- | --- |
 | Không phân biệt được job và step | Job = một máy. Step = một lệnh trên máy đó. |
-| Không hiểu vì sao cần runner | Đọc lại mục 3: runner là "máy sạch" để kết quả không phụ thuộc máy ai. |
-| Vẫn chưa rõ, hay muốn hỏi thêm | Hỏi mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). |
+| Không hiểu vì sao cần runner | Đọc lại [mục 3](#3-runner-khác-máy-của-bạn-ở-đâu): runner là "máy sạch" để kết quả không phụ thuộc máy ai. |
+| Vẫn chưa rõ, hay muốn hỏi thêm | Hỏi mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)). |
 
 ## Tóm tắt
 
 - **Event** đánh thức **workflow**; workflow gồm các **job**; mỗi job chạy các **step** trên một **runner**.
 - Runner là máy ảo mới tinh, chưa có code, chạy xong bị xóa.
-- Bài sau viết workflow đầu tiên và xem nó chạy thật.
+- [Bài sau](02-first-workflow.md) viết workflow đầu tiên và xem nó chạy thật.

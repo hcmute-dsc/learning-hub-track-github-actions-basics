@@ -15,11 +15,11 @@ terms: [reusable workflow, workflow_call, caller, input, output, DRY]
 
 # Reusable workflow: gọi cả một workflow như gọi hàm
 
-> **Chương trung cấp.** Chương 5–8 là phần trung cấp của track. Dự án cuối (chương 8) cần cả chương 6 và 7, nên học hết hai chương này trước khi làm dự án.
+> **Chương trung cấp.** Chương 5–8 là phần trung cấp của track. Dự án cuối ([chương 8](../../08-final-project/lessons/01-project-guide.md)) cần cả chương 6 và [7](../../07-workflow-security/lessons/01-permissions-token.md), nên học hết hai chương này trước khi làm dự án.
 
 Repo của bạn giờ có `ci.yml`, `report.yml`, `deploy-demo.yml`, và cả ba đều lặp lại cùng một đoạn: checkout → setup-node → `npm ci` → `npm test`. Muốn đổi cách cài (ví dụ thêm cache) là phải sửa ba chỗ, sót một chỗ là ba workflow chạy ba kiểu. Lập trình viên gọi nguyên tắc tránh điều này là **DRY** (*Don't Repeat Yourself*, *đừng lặp lại chính mình*).
 
-Chương này có hai công cụ để không lặp lại: **reusable workflow** (bài này) và **composite action** (bài sau).
+Chương này có hai công cụ để không lặp lại: **reusable workflow** (bài này) và **composite action** ([bài sau](02-composite-action.md)).
 
 ## 1. Bản chất: workflow cũng là một hàm
 
@@ -122,7 +122,7 @@ Mở PR: check bây giờ có tên dạng `CI / test (22) / run-tests (pull_requ
 
 ## 4. Secret không tự đi theo
 
-Workflow được gọi **không tự thấy** secret của caller. Phải truyền rõ ràng, như truyền tham số. Ví dụ một secret **của repo** tên `NOTIFY_TOKEN` (token gửi thông báo, tạo ở **Repository secrets** như chương 4):
+Workflow được gọi **không tự thấy** secret của caller. Phải truyền rõ ràng, như truyền tham số. Ví dụ một secret **của repo** tên `NOTIFY_TOKEN` (token gửi thông báo, tạo ở **Repository secrets** như [chương 4](../../04-variables-secrets/lessons/02-secrets.md#2-tạo-secret)):
 
 ```yaml
 # Trong workflow được gọi (notify.yml)
@@ -144,9 +144,9 @@ jobs:
 
 - Bên được gọi khai báo nó cần secret `NOTIFY_TOKEN` (giống khai báo tham số).
 - Bên gọi truyền `secrets.NOTIFY_TOKEN` của mình vào.
-- Có cách tắt `secrets: inherit` (*thừa kế*: đưa **mọi** secret của caller sang). Tiện nhưng đưa nhiều hơn cần; track này truyền từng secret để luôn biết secret nào đi đâu (chương 7).
+- Có cách tắt `secrets: inherit` (*thừa kế*: đưa **mọi** secret của caller sang). Tiện nhưng đưa nhiều hơn cần; track này truyền từng secret để luôn biết secret nào đi đâu ([chương 7](../../07-workflow-security/lessons/03-script-injection.md#6-danh-sách-tự-kiểm-tra-của-track)).
 
-**Còn secret của environment** (như `DEPLOY_TOKEN` của `production` ở chương 4) thì **không** truyền theo cách này được: job gọi workflow không có khóa `environment`, nên không mở được "phòng" `production`. Cách đúng là để **job bên trong** workflow được gọi tự ghi `environment: production`; job đó phải qua luật bảo vệ (người duyệt, luật nhánh) rồi mới đọc được `secrets.DEPLOY_TOKEN`, y như chương 4:
+**Còn secret của environment** (như `DEPLOY_TOKEN` của `production` ở [chương 4](../../04-variables-secrets/lessons/03-environments.md)) thì **không** truyền theo cách này được: job gọi workflow không có khóa `environment`, nên không mở được "phòng" `production`. Cách đúng là để **job bên trong** workflow được gọi tự ghi `environment: production`; job đó phải qua luật bảo vệ (người duyệt, luật nhánh) rồi mới đọc được `secrets.DEPLOY_TOKEN`, y như chương 4:
 
 ```yaml
 # deploy.yml, workflow được gọi
@@ -184,7 +184,7 @@ jobs:
 **Đọc hiểu**
 
 - Dạng `<chủ>/<repo>/.github/workflows/<file>@<phiên bản>`. Repo đó phải public, hoặc cho phép truy cập từ repo của bạn.
-- `@v1` là tag; như action, nên ghim phiên bản (bài 3 của chương nói cách ghim an toàn nhất).
+- `@v1` là tag; như action, nên ghim phiên bản ([bài 3 của chương](03-marketplace-safely.md) nói cách ghim an toàn nhất).
 
 ## 6. Sai lầm thường gặp
 
@@ -206,7 +206,7 @@ Công ty có hàng chục repo thường giữ một repo `workflows` chung: "c�
 | `Invalid workflow file`, thông báo nhắc tới `runs-on` hoặc `steps` | Job gọi workflow có thêm `runs-on`/`steps` | Xóa chúng khỏi job gọi |
 | `Invalid workflow file`, thông báo nhắc input `node-version` là bắt buộc | Bên gọi quên `with:` | Thêm `with: node-version: ...` |
 | `Invalid workflow file`, thông báo nói workflow không gọi lại được (*not reusable*) | Workflow được gọi thiếu `workflow_call` | Thêm `workflow_call` vào `on:` |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

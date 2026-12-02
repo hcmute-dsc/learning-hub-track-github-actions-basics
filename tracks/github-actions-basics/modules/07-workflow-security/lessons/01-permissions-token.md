@@ -17,11 +17,11 @@ terms: [GITHUB_TOKEN, least privilege, OIDC, gh]
 
 > **Chương trung cấp.** Hãy học chương này trước khi làm dự án cuối: dự án cuối được chấm theo danh sách tự kiểm tra của chương này.
 
-Workflow của bạn chạy code với quyền ghi lên repo, lên GitHub Pages, lên PR. Kẻ xấu chiếm được workflow là chiếm được những quyền đó. Chương này gom các quy tắc an toàn bạn đã dùng rải rác từ chương 2, giải thích **vì sao**, và thêm những lỗ hổng hay gặp nhất.
+Workflow của bạn chạy code với quyền ghi lên repo, lên GitHub Pages, lên PR. Kẻ xấu chiếm được workflow là chiếm được những quyền đó. Chương này gom các quy tắc an toàn bạn đã dùng rải rác từ [chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md), giải thích **vì sao**, và thêm những lỗ hổng hay gặp nhất.
 
 ## 1. GITHUB_TOKEN là chìa khóa tạm của mỗi job
 
-Mỗi khi một job bắt đầu, GitHub tự tạo một **token** (chương 4) tên **GITHUB_TOKEN** và đưa cho job đó. Job dùng nó để làm việc với chính repo: checkout code, deploy Pages, viết bình luận lên PR.
+Mỗi khi một job bắt đầu, GitHub tự tạo một **token** ([chương 4](../../04-variables-secrets/lessons/02-secrets.md)) tên **GITHUB_TOKEN** và đưa cho job đó. Job dùng nó để làm việc với chính repo: checkout code, deploy Pages, viết bình luận lên PR.
 
 Hình dung thẻ từ khách sạn:
 
@@ -32,7 +32,7 @@ Hình dung thẻ từ khách sạn:
 | Chỉ dùng cho khách sạn này | Chỉ dùng cho repo đang chạy workflow |
 | Hết hạn khi trả phòng | Hết hạn khi job xong (tối đa 24 giờ) |
 
-Bạn không cần tạo nó. `actions/checkout` tự dùng nó. Khi tự gọi GitHub (mục 4), lấy nó bằng `${{ secrets.GITHUB_TOKEN }}` hoặc `${{ github.token }}`.
+Bạn không cần tạo nó. `actions/checkout` tự dùng nó. Khi tự gọi GitHub ([mục 4](#4-thử-một-job-cần-quyền-ghi)), lấy nó bằng `${{ secrets.GITHUB_TOKEN }}` hoặc `${{ github.token }}`.
 
 ## 2. Các scope hay gặp
 
@@ -48,7 +48,7 @@ Bạn không cần tạo nó. `actions/checkout` tự dùng nó. Khi tự gọi 
 
 Scope nào **không ghi** trong `permissions` thì là `none` (không có quyền).
 
-**OIDC** (*OpenID Connect*, một chuẩn chung để chứng minh danh tính trên mạng): với `id-token: write`, job xin GitHub cấp một tờ giấy có chữ ký, ghi "tôi là workflow `pages.yml` của repo này, chạy trên nhánh `main`". Bên nhận (GitHub Pages ở chương 2, hoặc một dịch vụ cloud) kiểm tra chữ ký rồi tin, nên không cần cất mật khẩu hay token lâu dài nào trong secrets.
+**OIDC** (*OpenID Connect*, một chuẩn chung để chứng minh danh tính trên mạng): với `id-token: write`, job xin GitHub cấp một tờ giấy có chữ ký, ghi "tôi là workflow `pages.yml` của repo này, chạy trên nhánh `main`". Bên nhận (GitHub Pages ở [chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md), hoặc một dịch vụ cloud) kiểm tra chữ ký rồi tin, nên không cần cất mật khẩu hay token lâu dài nào trong secrets.
 
 ## 3. Least privilege: xin đúng thứ cần
 
@@ -128,7 +128,7 @@ Job dưới đây viết bình luận cảm ơn lên PR. Thêm vào `ci.yml` c�
 - `if: github.event_name == 'pull_request'`: chỉ chạy trên PR (`==` là "bằng").
 - `permissions: pull-requests: write`: xin đúng một quyền: viết lên PR. Không cần `contents` vì job không checkout.
 - **gh** là GitHub CLI (*Command Line Interface*, *giao diện dòng lệnh* của GitHub), có sẵn trên runner. `gh` đọc token từ biến môi trường `GH_TOKEN`.
-- `PR_NUMBER`: số thứ tự của PR, lấy từ context `github.event` (thông tin chi tiết của event). Đưa qua `env` rồi đọc `$PR_NUMBER`, như quy tắc ở chương 4.
+- `PR_NUMBER`: số thứ tự của PR, lấy từ context `github.event` (thông tin chi tiết của event). Đưa qua `env` rồi đọc `$PR_NUMBER`, như quy tắc ở [chương 4](../../04-variables-secrets/lessons/01-env-and-vars.md).
 - `gh pr comment ... --body "..."`: viết một bình luận lên PR đó.
 
 Mở một PR: bình luận "Cảm ơn bạn! CI đang chạy." xuất hiện, tác giả là bot `github-actions` (lần chạy thử đã ra đúng như vậy). Mục **GITHUB_TOKEN Permissions** của job này ghi `Metadata: read` và `PullRequests: write`.
@@ -148,7 +148,7 @@ GraphQL: Resource not accessible by integration (addComment)
 
 ## 5. Khi nào không dùng GITHUB_TOKEN
 
-GITHUB_TOKEN chỉ làm việc với **repo đang chạy**. Cần làm việc với repo khác hoặc dịch vụ ngoài thì phải dùng token riêng, cất trong secrets (chương 4), cấp quyền **hẹp nhất** có thể và có hạn dùng. Đừng dùng token cá nhân có toàn quyền tài khoản của bạn cho việc mà GITHUB_TOKEN làm được.
+GITHUB_TOKEN chỉ làm việc với **repo đang chạy**. Cần làm việc với repo khác hoặc dịch vụ ngoài thì phải dùng token riêng, cất trong secrets ([chương 4](../../04-variables-secrets/lessons/02-secrets.md)), cấp quyền **hẹp nhất** có thể và có hạn dùng. Đừng dùng token cá nhân có toàn quyền tài khoản của bạn cho việc mà GITHUB_TOKEN làm được.
 
 ## 6. Sai lầm thường gặp
 
@@ -156,7 +156,7 @@ GITHUB_TOKEN chỉ làm việc với **repo đang chạy**. Cần làm việc v�
 | --- | --- |
 | "Job ghi `permissions: pages: write` là có thêm quyền ghi Pages, vẫn giữ quyền đọc code." | Danh sách cấp job **thay hẳn** cấp workflow. Thiếu `contents: read` thì checkout lỗi (với repo private). |
 | "Cho `write-all` cho khỏi lỗi." | Một step bị lợi dụng sẽ có toàn quyền ghi repo. |
-| "PR từ fork cũng bình luận được nếu xin `pull-requests: write`." | Token của PR từ fork luôn chỉ đọc (bài sau). |
+| "PR từ fork cũng bình luận được nếu xin `pull-requests: write`." | Token của PR từ fork luôn chỉ đọc ([bài sau](02-fork-pull-requests.md)). |
 
 ## 7. Ngoài thực tế
 
@@ -168,7 +168,7 @@ Nhiều organization đặt mặc định **Read repository contents and package
 | --- | --- | --- |
 | `Resource not accessible by integration` | Thiếu scope cho việc đó | Đọc việc bị từ chối, thêm đúng scope ở cấp job |
 | Checkout lỗi sau khi thêm `permissions` cho job | Danh sách cấp job thay hẳn cấp workflow, mất `contents: read` | Thêm `contents: read` vào job |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

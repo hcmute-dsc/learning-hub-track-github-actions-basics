@@ -1,9 +1,9 @@
-Hoàn thiện repo `diem-trung-binh` (chương 3) thành một repo có CI chặn merge, đúng như cách các nhóm làm ở công ty.
+Hoàn thiện repo `diem-trung-binh` ([chương 3](../../lessons/01-tests-and-exit-code.md)) thành một repo có CI chặn merge, đúng như cách các nhóm làm ở công ty.
 
 ## Yêu cầu
 
-1. **CI:** `.github/workflows/ci.yml` như bài "Workflow CI", chạy trên `pull_request` và `push` lên `main`.
-2. **Ruleset:** bật ruleset cho nhánh mặc định như bài "Status check và required check": bắt buộc PR, bắt buộc check `test`.
+1. **CI:** `.github/workflows/ci.yml` như bài ["Workflow CI"](../../lessons/02-ci-workflow.md), chạy trên `pull_request` và `push` lên `main`.
+2. **Ruleset:** bật ruleset cho nhánh mặc định như bài ["Status check và required check"](../../lessons/03-status-checks.md#3-bật-ruleset-từng-bước): bắt buộc PR, bắt buộc check `test`.
 3. **Tính năng mới qua PR.** Tạo nhánh `them-isPassed`, thêm hàm sau vào `src/grade.js`, và thêm `isPassed` vào `module.exports`:
 
    ```js
@@ -34,4 +34,4 @@ Mentor chấm theo rubric trong bài tập:
 | Ruleset | Active, bắt buộc PR và check `test` |
 | Badge | Hiện đúng trạng thái của `ci.yml` |
 
-Kẹt ở đâu, hỏi trong kênh Discord của track hoặc nhắn riêng mentor (tab **Cài đặt** → "Hỏi ở đâu").
+Kẹt ở đâu, hỏi trong kênh Discord của track hoặc nhắn riêng mentor (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../../docs/setup.md#5-hỏi-ở-đâu)).

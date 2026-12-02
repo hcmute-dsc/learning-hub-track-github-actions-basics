@@ -15,11 +15,11 @@ terms: [script injection, payload]
 
 # Script injection và danh sách tự kiểm tra
 
-Bài trước: code của người lạ nguy hiểm khi được chạy. Bài này: ngay cả **chữ** của người lạ (tiêu đề PR, tên nhánh, nội dung issue) cũng có thể thành lệnh, nếu bạn đặt nó sai chỗ.
+[Bài trước](02-fork-pull-requests.md): code của người lạ nguy hiểm khi được chạy. Bài này: ngay cả **chữ** của người lạ (tiêu đề PR, tên nhánh, nội dung issue) cũng có thể thành lệnh, nếu bạn đặt nó sai chỗ.
 
 ## 1. Nhắc lại: ai thay `${{ }}`, lúc nào
 
-Chương 1: GitHub thay `${{ ... }}` bằng giá trị thật **trước khi** gửi lệnh tới runner. Runner nhận một đoạn script đã thay xong, và bash chạy nó **như thể bạn tự gõ**. Bash không biết phần nào bạn viết, phần nào là giá trị được dán vào.
+[Chương 1](../../01-actions-basics/lessons/02-first-workflow.md#3-biểu-thức---và-context): GitHub thay `${{ ... }}` bằng giá trị thật **trước khi** gửi lệnh tới runner. Runner nhận một đoạn script đã thay xong, và bash chạy nó **như thể bạn tự gõ**. Bash không biết phần nào bạn viết, phần nào là giá trị được dán vào.
 
 Với `${{ github.sha }}`, giá trị do GitHub tạo, không ai chọn được. Nhưng `${{ github.event.pull_request.title }}` là tiêu đề PR, do **người mở PR** gõ. Họ gõ gì, chữ đó được dán vào script của bạn.
 
@@ -93,7 +93,7 @@ flowchart LR
   S --> OK["chỉ in ra, không chạy"]
 ```
 
-Với event `pull_request` từ fork, token chỉ đọc và không có secret (bài trước), nên thiệt hại có giới hạn. Nhưng cùng lỗi đó trong workflow chạy bằng `pull_request_target`, `issues` hay `issue_comment` (những event có token ghi và secret, kích hoạt được bởi người lạ) là mất repo.
+Với event `pull_request` từ fork, token chỉ đọc và không có secret ([bài trước](02-fork-pull-requests.md)), nên thiệt hại có giới hạn. Nhưng cùng lỗi đó trong workflow chạy bằng `pull_request_target`, `issues` hay `issue_comment` (những event có token ghi và secret, kích hoạt được bởi người lạ) là mất repo.
 
 ## 3. Sửa: đưa dữ liệu qua `env`
 
@@ -111,7 +111,7 @@ Với event `pull_request` từ fork, token chỉ đọc và không có secret (
 - Script runner nhận là `echo "Tiêu đề PR: $PR_TITLE"`, **cố định**, không phụ thuộc tiêu đề.
 - Bash thay `$PR_TITLE` **lúc chạy**, và coi giá trị là **chữ**, không phải lệnh. Log thật khi chạy thử: dòng `Run` chỉ có `echo "Tiêu đề PR: $PR_TITLE"`, và output in nguyên văn một dòng `Tiêu đề PR: Sửa lỗi"; echo "ĐÃ CHẠY LỆNH CỦA NGƯỜI LẠ`.
 
-Đây chính là quy tắc bạn đã dùng từ chương 4: **trong `run`, đọc biến bằng `$TEN`**, không dán `${{ }}` vào. Giờ bạn biết vì sao.
+Đây chính là quy tắc bạn đã dùng từ [chương 4](../../04-variables-secrets/lessons/01-env-and-vars.md): **trong `run`, đọc biến bằng `$TEN`**, không dán `${{ }}` vào. Giờ bạn biết vì sao.
 
 ## 4. Dữ liệu nào là của người lạ
 
@@ -127,7 +127,7 @@ Khi không chắc: cứ đưa qua `env`. Không bao giờ thừa.
 
 ## 5. Để máy bắt giúp: actionlint
 
-actionlint (chương 1) nhận ra mẫu này. Chạy nó trên workflow ở mục 2:
+actionlint ([chương 1](../../01-actions-basics/lessons/03-read-the-log.md#7-bắt-lỗi-trước-khi-push)) nhận ra mẫu này. Chạy nó trên workflow ở [mục 2](#2-tấn-công-từng-bước):
 
 ```bash
 docker run --rm -v "${PWD}:/repo" -w /repo rhysd/actionlint:1.7.12 -color
@@ -141,8 +141,8 @@ docker run --rm -v "${PWD}:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 
 - `greet.yml:14:40`: file, dòng, cột nơi phát hiện (dòng 14 là dòng `run: |` chứa đoạn script).
 - `is potentially untrusted`: giá trị **có thể** do người ngoài đặt.
-- `pass it through an environment variable`: đúng cách sửa ở mục 3.
-- Không có Docker: extension GitHub Actions của VS Code không bắt lỗi này; hãy tự dò theo bảng ở mục 4, hoặc nhờ mentor chạy giúp.
+- `pass it through an environment variable`: đúng cách sửa ở [mục 3](#3-sửa-đưa-dữ-liệu-qua-env).
+- Không có Docker: extension GitHub Actions của VS Code không bắt lỗi này; hãy tự dò theo bảng ở [mục 4](#4-dữ-liệu-nào-là-của-người-lạ), hoặc nhờ mentor chạy giúp.
 
 Muốn chạy actionlint tự động trên mỗi PR, có thể thêm một job dùng image đó; một ý hay cho dự án cuối.
 
@@ -150,13 +150,13 @@ Muốn chạy actionlint tự động trên mỗi PR, có thể thêm một job 
 
 Đi qua danh sách này với **mọi** workflow trước khi merge, và trong dự án cuối:
 
-- [ ] `permissions: contents: read` ở cấp workflow; job nào cần ghi thì tự xin đúng scope (bài 1).
-- [ ] Không dùng `pull_request_target` (bài 2).
+- [ ] `permissions: contents: read` ở cấp workflow; job nào cần ghi thì tự xin đúng scope ([bài 1](01-permissions-token.md)).
+- [ ] Không dùng `pull_request_target` ([bài 2](02-fork-pull-requests.md)).
 - [ ] Dữ liệu từ PR, issue, comment, tên nhánh đi qua `env:`, không chèn `${{ }}` thẳng vào `run` (bài này).
-- [ ] Secret chỉ đi qua `env:` hoặc input của action; không `echo`, không biến đổi rồi in, không `set -x` ở step có secret (chương 4).
-- [ ] Job deploy hoặc job cần secret quan trọng có `environment` với luật bảo vệ, và không chạy trên pull request (chương 2, 4).
-- [ ] Mọi action ghi phiên bản; action bên thứ ba ghim commit SHA 40 ký tự kèm chú thích; có Dependabot (chương 6).
-- [ ] Reusable workflow nhận secret được truyền từng cái, không `secrets: inherit` khi không cần (chương 6).
+- [ ] Secret chỉ đi qua `env:` hoặc input của action; không `echo`, không biến đổi rồi in, không `set -x` ở step có secret ([chương 4](../../04-variables-secrets/lessons/02-secrets.md)).
+- [ ] Job deploy hoặc job cần secret quan trọng có `environment` với luật bảo vệ, và không chạy trên pull request ([chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md), [4](../../04-variables-secrets/lessons/03-environments.md)).
+- [ ] Mọi action ghi phiên bản; action bên thứ ba ghim commit SHA 40 ký tự kèm chú thích; có Dependabot ([chương 6](../../06-reuse/lessons/03-marketplace-safely.md)).
+- [ ] Reusable workflow nhận secret được truyền từng cái, không `secrets: inherit` khi không cần ([chương 6](../../06-reuse/lessons/01-reusable-workflow.md#4-secret-không-tự-đi-theo)).
 - [ ] actionlint không báo lỗi.
 
 ## 7. Ngoài thực tế
@@ -167,12 +167,12 @@ Script injection nằm trong nhóm lỗi hay gặp nhất của GitHub Actions, 
 
 | Lỗi | Vì sao | Cách sửa |
 | --- | --- | --- |
-| actionlint báo `potentially untrusted` | Dữ liệu người ngoài được chèn thẳng vào `run` | Đưa qua `env:` như mục 3 |
+| actionlint báo `potentially untrusted` | Dữ liệu người ngoài được chèn thẳng vào `run` | Đưa qua `env:` như [mục 3](#3-sửa-đưa-dữ-liệu-qua-env) |
 | `could not parse as YAML: mapping values are not allowed` ở một dòng `run:` | Dòng `run:` một dòng có `: ` (dấu hai chấm + dấu cách) trong chữ, YAML hiểu nhầm | Dùng `run: |` và viết lệnh ở dòng dưới |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 
 - `${{ }}` được dán vào script trước khi bash chạy; chữ của người lạ có thể thành lệnh.
 - Đưa dữ liệu không tin được qua `env:` rồi đọc `$TEN`; bash coi nó là chữ.
-- Đi qua danh sách tự kiểm tra ở mục 6 với mọi workflow.
+- Đi qua danh sách tự kiểm tra ở [mục 6](#6-danh-sách-tự-kiểm-tra-của-track) với mọi workflow.

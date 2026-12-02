@@ -15,9 +15,9 @@ terms: [pull request, setup-node, npm ci, merge]
 
 # Workflow CI: chạy test trên mỗi pull request
 
-Bài trước, bạn tự chạy `npm test` trên máy. Bài này để runner chạy nó **mỗi khi có pull request**, để không ai merge được code làm hỏng test mà không biết.
+[Bài trước](01-tests-and-exit-code.md), bạn tự chạy `npm test` trên máy. Bài này để runner chạy nó **mỗi khi có pull request**, để không ai merge được code làm hỏng test mà không biết.
 
-**Pull request** (PR, *yêu cầu kéo/gộp*) là lời đề nghị: "hãy gộp các commit trên nhánh của tôi vào `main`". **Merge** (*gộp*) là hành động gộp đó. Bạn đã gặp PR ở track Git/GitHub và ở chương 2.
+**Pull request** (PR, *yêu cầu kéo/gộp*) là lời đề nghị: "hãy gộp các commit trên nhánh của tôi vào `main`". **Merge** (*gộp*) là hành động gộp đó. Bạn đã gặp PR ở track Git/GitHub và ở [chương 2](../../02-deploy-pages/lessons/02-link-check.md).
 
 ## 1. Workflow
 
@@ -56,10 +56,10 @@ jobs:
 **Đọc hiểu**
 
 - `on: pull_request` và `push` lên `main`: chạy test trên mọi PR, và chạy lại sau khi merge vào `main` (để biết `main` luôn xanh).
-- `permissions: contents: read`: job chỉ cần đọc code (chương 2 đã giải thích; chương 7 nói kỹ).
+- `permissions: contents: read`: job chỉ cần đọc code ([chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md#4-đọc-hiểu) đã giải thích; [chương 7](../../07-workflow-security/lessons/01-permissions-token.md) nói kỹ).
 - `actions/setup-node@v7`: action **setup-node** (*cài đặt Node*) cài đúng phiên bản Node.js lên runner. Runner Ubuntu có sẵn một bản Node, nhưng bản đó do GitHub chọn và có thể đổi bất cứ lúc nào. Tự ghi `node-version: 24` thì kết quả không phụ thuộc lựa chọn của GitHub.
-- `run: npm ci`: cài thư viện **đúng theo lockfile** (giải thích ở mục 2).
-- `run: npm test`: chạy test. Test trượt → exit code 1 → step đỏ (bài trước).
+- `run: npm ci`: cài thư viện **đúng theo lockfile** (giải thích ở [mục 2](#2-npm-ci-khác-npm-install-ở-đâu)).
+- `run: npm test`: chạy test. Test trượt → exit code 1 → step đỏ ([bài trước](01-tests-and-exit-code.md#4-làm-test-đỏ-xem-exit-code)).
 
 ## 2. `npm ci` khác `npm install` ở đâu
 
@@ -118,7 +118,7 @@ git push -u origin sua-xep-loai
 - `git commit -am` commit mọi file đã theo dõi có thay đổi; `git push -u origin sua-xep-loai` đẩy nhánh lên GitHub.
 - Trên trang repo, GitHub hiện nút **Compare & pull request**. Bấm, rồi **Create pull request**.
 
-Ở cuối trang PR, mục kiểm tra hiện chấm vàng rồi dấu X đỏ: `CI / test (pull_request)` thất bại. Bấm **Details** để mở log, tìm step **Chạy test**, đọc từ dưới lên như chương 1. Log thật của lần chạy thử (rút gọn):
+Ở cuối trang PR, mục kiểm tra hiện chấm vàng rồi dấu X đỏ: `CI / test (pull_request)` thất bại. Bấm **Details** để mở log, tìm step **Chạy test**, đọc từ dưới lên như [chương 1](../../01-actions-basics/lessons/03-read-the-log.md#4-đọc-log-theo-3-bước). Log thật của lần chạy thử (rút gọn):
 
 ```text
 ✖ classify xếp loại đúng (0.70ms)
@@ -134,7 +134,7 @@ Error: Process completed with exit code 1.
 
 **Đọc hiểu**
 
-- `'Khá' !== 'Giỏi'`: code trả về `'Khá'`, test mong `'Giỏi'` (`!==` là "khác"). Đây là kiểu so sánh gọn mà Node dùng cho chuỗi ngắn; bài trước bạn thấy kiểu `+ actual - expected`. Hai dòng `actual:` / `expected:` thì luôn có.
+- `'Khá' !== 'Giỏi'`: code trả về `'Khá'`, test mong `'Giỏi'` (`!==` là "khác"). Đây là kiểu so sánh gọn mà Node dùng cho chuỗi ngắn; [bài trước](01-tests-and-exit-code.md#4-làm-test-đỏ-xem-exit-code) bạn thấy kiểu `+ actual - expected`. Hai dòng `actual:` / `expected:` thì luôn có.
 - `grade.test.js:15:10`: dòng 15 là `assert.equal(classify(8.5), "Giỏi")`. Vậy `classify(8.5)` đang trả về `'Khá'`.
 - `/home/runner/work/...`: đường dẫn trên runner, không phải máy bạn.
 
@@ -164,7 +164,7 @@ Quy trình hằng ngày ở công ty: tạo nhánh → commit → mở PR → **
 | `npm ci` báo ``The `npm ci` command can only install with an existing package-lock.json`` | Chưa commit lockfile | `npm install` trên máy, commit `package-lock.json` |
 | `npm ci` báo ``can only install packages when your package.json and package-lock.json ... are in sync`` | Sửa `package.json` mà chưa cập nhật lockfile | `npm install` trên máy, commit lockfile mới |
 | Không có check nào trên PR | `ci.yml` chưa nằm trên nhánh của PR, hoặc thiếu `pull_request` trong `on` | Thêm file vào nhánh, kiểm tra `on:` |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

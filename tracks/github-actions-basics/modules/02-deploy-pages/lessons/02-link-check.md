@@ -15,7 +15,7 @@ terms: [CI, CD, lychee, if]
 
 # Chặn link hỏng trước khi deploy
 
-Đổi tên file `about.html` thành `gioi-thieu.html` mà quên sửa link trong `index.html` là người xem gặp trang 404. Đây chính là việc **CI** (*Continuous Integration*, *tích hợp liên tục*) làm tốt: kiểm tra tự động mỗi lần thay đổi, chặn lỗi trước khi nó lên site. Bài trước là phần **CD** (*Continuous Deployment*, *triển khai liên tục*): tự đưa lên mạng. Bài này đặt CI **trước** CD.
+Đổi tên file `about.html` thành `gioi-thieu.html` mà quên sửa link trong `index.html` là người xem gặp trang 404. Đây chính là việc **CI** (*Continuous Integration*, *tích hợp liên tục*) làm tốt: kiểm tra tự động mỗi lần thay đổi, chặn lỗi trước khi nó lên site. [Bài trước](01-pages-workflow.md) là phần **CD** (*Continuous Deployment*, *triển khai liên tục*): tự đưa lên mạng. Bài này đặt CI **trước** CD.
 
 ## 1. Công cụ: lychee
 
@@ -25,7 +25,7 @@ Ta dùng nó qua action `lycheeverse/lychee-action`, nên không cần cài gì 
 
 ## 2. Ba job nối nhau bằng `needs`
 
-Bài trước đã có `needs: build`. Nhớ lại chương 1: các job **mặc định chạy song song**. Nếu `check-links` chạy song song với `build` và `deploy`, link hỏng vẫn được deploy trước khi kiểm tra kịp báo đỏ. Ta nối thành một chuỗi: `check-links` → `build` → `deploy`.
+[Bài trước](01-pages-workflow.md#4-đọc-hiểu) đã có `needs: build`. Nhớ lại [chương 1](../../01-actions-basics/lessons/01-what-is-actions.md#4-workflow-job-step-lồng-nhau-thế-nào): các job **mặc định chạy song song**. Nếu `check-links` chạy song song với `build` và `deploy`, link hỏng vẫn được deploy trước khi kiểm tra kịp báo đỏ. Ta nối thành một chuỗi: `check-links` → `build` → `deploy`.
 
 ```mermaid
 flowchart LR
@@ -100,7 +100,7 @@ jobs:
         uses: actions/deploy-pages@v5
 ```
 
-**Đọc hiểu** (chỉ những gì mới so với bài trước)
+**Đọc hiểu** (chỉ những gì mới so với [bài trước](01-pages-workflow.md#3-workflow))
 
 - `pull_request` trong `on`: mở PR là có kiểm tra link, để bạn sửa **trước** khi merge.
 - Job `check-links` có hai step: lấy code, rồi chạy lychee.
@@ -160,7 +160,7 @@ Sửa lại, commit, push lên nhánh: PR tự chạy lại và xanh. Job `build
 
 ## 5. Kiểm tra cả link ra ngoài?
 
-Bỏ `--offline` thì lychee kiểm tra cả link tới LinkedIn, GitHub… Có ích nhưng hay đỏ vì lý do ngoài tầm tay (trang chặn bot, mạng chậm). Nếu muốn, viết một workflow riêng chạy theo `schedule` mỗi tuần (chương 1, mục "Chọn event"); đừng để nó chặn việc deploy.
+Bỏ `--offline` thì lychee kiểm tra cả link tới LinkedIn, GitHub… Có ích nhưng hay đỏ vì lý do ngoài tầm tay (trang chặn bot, mạng chậm). Nếu muốn, viết một workflow riêng chạy theo `schedule` mỗi tuần ([chương 1, mục "Chọn event"](../../01-actions-basics/lessons/02-first-workflow.md#5-chọn-event)); đừng để nó chặn việc deploy.
 
 ## 6. Sai lầm thường gặp
 
@@ -170,15 +170,15 @@ Bỏ `--offline` thì lychee kiểm tra cả link tới LinkedIn, GitHub… Có 
 
 ## 7. Ngoài thực tế
 
-Đây là đúng quy trình của các nhóm làm web: **mọi PR đều phải qua kiểm tra tự động**, chỉ `main` mới được deploy, và deploy chỉ xảy ra khi kiểm tra xanh. Nếu bỏ bước kiểm tra, lỗi chỉ được phát hiện khi người dùng thật gặp trang 404, và người đó thường không báo cho bạn. Chương 3 làm điều tương tự với test của code.
+Đây là đúng quy trình của các nhóm làm web: **mọi PR đều phải qua kiểm tra tự động**, chỉ `main` mới được deploy, và deploy chỉ xảy ra khi kiểm tra xanh. Nếu bỏ bước kiểm tra, lỗi chỉ được phát hiện khi người dùng thật gặp trang 404, và người đó thường không báo cho bạn. [Chương 3](../../03-ci-tests/lessons/02-ci-workflow.md) làm điều tương tự với test của code.
 
 ## 8. Khi bị lỗi
 
 | Lỗi | Vì sao | Cách sửa |
 | --- | --- | --- |
 | `check-links` đỏ dù trang mở được trên máy | Sai hoa thường tên file (Windows, macOS không phân biệt, runner Linux thì có) | Đổi link cho khớp đúng tên file |
-| `build`, `deploy` chạy trên PR | Thiếu hoặc sai dòng `if` của job `build` | Chép lại đúng dòng `if` ở mục 3 |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| `build`, `deploy` chạy trên PR | Thiếu hoặc sai dòng `if` của job `build` | Chép lại đúng dòng `if` ở [mục 3](#3-workflow-hoàn-chỉnh) |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 
