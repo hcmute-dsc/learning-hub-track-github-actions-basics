@@ -23,8 +23,8 @@ Chọn **một** trong ba, theo sức:
 
 | Lựa chọn | Hợp với | Phần "test" | Phần "deploy" |
 | --- | --- | --- | --- |
-| Repo `portfolio` (chương 2) | Ai mới học HTML/CSS | Kiểm tra link bằng lychee | GitHub Pages |
-| Repo `diem-trung-binh` (chương 3–7) | Ai muốn làm theo đúng track | `npm test` | Pages cho một trang HTML nhỏ hiện kết quả, hoặc deploy giả lập có duyệt |
+| Repo `portfolio` ([chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md)) | Ai mới học HTML/CSS | Kiểm tra link bằng lychee | GitHub Pages |
+| Repo `diem-trung-binh` ([chương 3–7](../../03-ci-tests/lessons/01-tests-and-exit-code.md)) | Ai muốn làm theo đúng track | `npm test` | Pages cho một trang HTML nhỏ hiện kết quả, hoặc deploy giả lập có duyệt |
 | Một project của bạn (bài tập lớn, project cá nhân) | Ai đã có code thật | Test hoặc lệnh kiểm tra có sẵn của project | Pages nếu là trang tĩnh, nếu không thì deploy giả lập có duyệt |
 
 Repo phải **public** (để ruleset và required reviewers chạy miễn phí, và để mentor xem được). Không có secret thật, không có thông tin cá nhân ai khác trong repo.
@@ -46,13 +46,13 @@ flowchart LR
 
 | Phần | Lấy từ | Bắt buộc |
 | --- | --- | --- |
-| CI chạy trên `pull_request` và `push` lên `main` | Chương 2, 3 | Có |
-| Ruleset: bắt buộc PR và required checks cho `main` | Chương 3 | Có |
-| Deploy chỉ từ `main`, qua `environment` có luật bảo vệ (Pages: luật nhánh mặc định là đủ; deploy giả lập: required reviewers) | Chương 2, 4 | Có |
-| Ít nhất một trong: matrix, cache, artifact | Chương 5 | Có |
-| Ít nhất một trong: reusable workflow, composite action | Chương 6 | Có |
-| Ghim SHA cho action bên thứ ba, Dependabot | Chương 6 | Có |
-| Đạt danh sách tự kiểm tra bảo mật | Chương 7 | Có |
+| CI chạy trên `pull_request` và `push` lên `main` | [Chương 2](../../02-deploy-pages/lessons/02-link-check.md), [3](../../03-ci-tests/lessons/02-ci-workflow.md) | Có |
+| Ruleset: bắt buộc PR và required checks cho `main` | [Chương 3](../../03-ci-tests/lessons/03-status-checks.md) | Có |
+| Deploy chỉ từ `main`, qua `environment` có luật bảo vệ (Pages: luật nhánh mặc định là đủ; deploy giả lập: required reviewers) | [Chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md), [4](../../04-variables-secrets/lessons/03-environments.md) | Có |
+| Ít nhất một trong: matrix, cache, artifact | [Chương 5](../../05-matrix-cache/lessons/01-matrix.md) | Có |
+| Ít nhất một trong: reusable workflow, composite action | [Chương 6](../../06-reuse/lessons/01-reusable-workflow.md) | Có |
+| Ghim SHA cho action bên thứ ba, Dependabot | [Chương 6](../../06-reuse/lessons/03-marketplace-safely.md) | Có |
+| Đạt danh sách tự kiểm tra bảo mật | [Chương 7](../../07-workflow-security/lessons/03-script-injection.md#6-danh-sách-tự-kiểm-tra-của-track) | Có |
 | Job chạy actionlint trên PR, workflow theo lịch, bình luận lên PR… | | Không, làm thêm nếu còn sức |
 
 ## 3. Repo hoàn chỉnh trông thế nào
@@ -79,7 +79,7 @@ diem-trung-binh/
 **Đọc hiểu**
 
 - Mỗi file một việc, và mỗi file ghi chương học nó. Khi bạn đọc lại sau vài tháng, hoặc người khác nhận repo, họ biết tìm gì ở đâu.
-- `needs` chỉ nối được các job **trong cùng một file** workflow. Vì vậy `deploy.yml` tự có job `test` (gọi `node-test.yml`, như bài tập chương 6) và job `deploy` có `needs: test`; nó không "chờ" được `ci.yml`. Nhờ reusable workflow, phần test không bị chép lại. Cách khác: đặt job `deploy` ngay trong `ci.yml`, có `needs: test` và `if: github.event_name == 'push'` để không deploy từ PR.
+- `needs` chỉ nối được các job **trong cùng một file** workflow. Vì vậy `deploy.yml` tự có job `test` (gọi `node-test.yml`, như [bài tập chương 6](../../06-reuse/exercises/reuse-project/statement.md)) và job `deploy` có `needs: test`; nó không "chờ" được `ci.yml`. Nhờ reusable workflow, phần test không bị chép lại. Cách khác: đặt job `deploy` ngay trong `ci.yml`, có `needs: test` và `if: github.event_name == 'push'` để không deploy từ PR.
 - Các workflow thử nghiệm (`env-demo.yml`, `secret-demo.yml`…) nên **xóa** trước khi nộp: repo sạch dễ review hơn.
 
 ## 4. README
@@ -87,7 +87,7 @@ diem-trung-binh/
 README là trang đầu tiên mentor đọc. Cần có:
 
 1. **Tên và một câu mô tả**; link trang Pages nếu có.
-2. **Badge** của workflow CI (chương 3).
+2. **Badge** của workflow CI ([chương 3](../../03-ci-tests/lessons/03-status-checks.md#5-badge-trên-readme)).
 3. **Pipeline**: mỗi workflow chạy khi nào, làm gì (vài dòng hoặc sơ đồ). Mẫu:
 
    ```markdown
@@ -99,8 +99,8 @@ README là trang đầu tiên mentor đọc. Cần có:
    | `deploy.yml` | push lên main | test lại (gọi `node-test.yml`), chờ duyệt ở environment production, rồi deploy |
    ```
 
-4. **Bảo mật**: một đoạn ngắn nói repo đã làm gì theo danh sách tự kiểm tra của chương 7.
-5. **Bằng chứng** (xem mục Nộp bài của bài tập).
+4. **Bảo mật**: một đoạn ngắn nói repo đã làm gì theo danh sách tự kiểm tra của [chương 7](../../07-workflow-security/lessons/03-script-injection.md#6-danh-sách-tự-kiểm-tra-của-track).
+5. **Bằng chứng** (xem [mục Nộp bài của bài tập](../exercises/final-project/statement.md#nộp-bài)).
 
 ## 5. Tự kiểm tra trước khi nộp
 
@@ -109,7 +109,7 @@ README là trang đầu tiên mentor đọc. Cần có:
 - [ ] Merge vào `main`: deploy chạy (và chờ duyệt, nếu có required reviewers).
 - [ ] Lần chạy thứ hai có cache hit (nếu dùng cache).
 - [ ] actionlint không báo lỗi (nếu máy có Docker; không có thì nhờ mentor chạy giúp).
-- [ ] Đi qua danh sách tự kiểm tra ở bài "Script injection".
+- [ ] Đi qua danh sách tự kiểm tra ở [bài "Script injection"](../../07-workflow-security/lessons/03-script-injection.md#6-danh-sách-tự-kiểm-tra-của-track).
 - [ ] `git log --all --oneline -- .env` không in gì (chưa từng commit file bí mật). Project không có `.env` thì bỏ qua.
 
 ## 6. Nộp bài bằng pull request (như ở công ty)
@@ -132,9 +132,9 @@ Pipeline của bạn bây giờ có hình dạng giống pipeline của nhiều 
 
 | Lỗi | Cách xử lý |
 | --- | --- |
-| Không biết bắt đầu từ đâu | Chọn `diem-trung-binh`, làm lần lượt các dòng trong bảng ở mục 2 |
-| Một phần chạy, phần khác đỏ | Đọc log như chương 1; quay lại bài của chương tương ứng ở bảng mục 2 |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). Gửi link PR và link lần chạy |
+| Không biết bắt đầu từ đâu | Chọn `diem-trung-binh`, làm lần lượt các dòng trong bảng ở [mục 2](#2-pipeline-cần-có) |
+| Một phần chạy, phần khác đỏ | Đọc log như [chương 1](../../01-actions-basics/lessons/03-read-the-log.md); quay lại bài của chương tương ứng ở bảng [mục 2](#2-pipeline-cần-có) |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)). Gửi link PR và link lần chạy |
 
 ## Tóm tắt
 

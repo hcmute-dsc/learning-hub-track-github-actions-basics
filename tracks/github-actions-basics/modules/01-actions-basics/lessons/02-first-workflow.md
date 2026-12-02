@@ -15,13 +15,13 @@ terms: [YAML, checkout, expression, context, workflow_dispatch]
 
 # Viết workflow đầu tiên
 
-Bài trước đã nói: workflow là một file YAML trong `.github/workflows/`. Bài này viết file đó, push lên và xem GitHub chạy nó.
+[Bài trước](01-what-is-actions.md) đã nói: workflow là một file YAML trong `.github/workflows/`. Bài này viết file đó, push lên và xem GitHub chạy nó.
 
-Bạn cần một repo trên GitHub để thử. Dùng repo **portfolio** (trang giới thiệu bản thân bằng HTML/CSS) nếu bạn có; chưa có thì tạo repo mới tên `portfolio`, thêm một file `index.html` bất kỳ. Chương 2 sẽ đưa chính repo này lên mạng.
+Bạn cần một repo trên GitHub để thử. Dùng repo **portfolio** (trang giới thiệu bản thân bằng HTML/CSS) nếu bạn có; chưa có thì tạo repo mới tên `portfolio`, thêm một file `index.html` bất kỳ. [Chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md) sẽ đưa chính repo này lên mạng.
 
 ## 1. YAML trong 2 phút
 
-**YAML** (*YAML Ain't Markup Language*, đọc là "di-a-mồ") là một cách viết dữ liệu cho người đọc dễ. GitHub Actions dùng nó để mô tả workflow. Bạn chỉ cần ba thứ. Đoạn dưới **chỉ minh họa cú pháp**, các bước còn trống nên GitHub sẽ báo lỗi: đừng push nó, workflow thật ở mục 2.
+**YAML** (*YAML Ain't Markup Language*, đọc là "di-a-mồ") là một cách viết dữ liệu cho người đọc dễ. GitHub Actions dùng nó để mô tả workflow. Bạn chỉ cần ba thứ. Đoạn dưới **chỉ minh họa cú pháp**, các bước còn trống nên GitHub sẽ báo lỗi: đừng push nó, workflow thật ở [mục 2](#2-viết-workflow).
 
 ```yaml
 # Chỉ minh họa cú pháp YAML, đừng push
@@ -43,7 +43,7 @@ jobs:                    # khóa chứa các khóa con, thụt vào 2 dấu các
 - Dòng bắt đầu bằng `- ` là một phần tử của **danh sách**. `steps` là danh sách các bước.
 - Chữ sau `#` là chú thích, GitHub bỏ qua.
 
-Trong VS Code, cài extension **GitHub Actions** (xem tab **Cài đặt**) để được tô màu và báo lỗi ngay khi gõ sai.
+Trong VS Code, cài extension **GitHub Actions** (xem tab [**Chuẩn bị máy**](../../../docs/setup.md#vs-code-và-extension-github-actions-từ-chương-1)) để được tô màu và báo lỗi ngay khi gõ sai.
 
 ## 2. Viết workflow
 
@@ -73,13 +73,13 @@ jobs:
 **Đọc hiểu**
 
 - `name: Hello`: tên workflow, hiện trong tab **Actions**.
-- `on: push`: event. Chạy mỗi lần có commit được push lên **bất kỳ nhánh nào**, và cả khi push một **tag** (ví dụ `git push origin v1.0`). Muốn giới hạn thì dùng bộ lọc `branches` ở mục 5.
+- `on: push`: event. Chạy mỗi lần có commit được push lên **bất kỳ nhánh nào**, và cả khi push một **tag** (ví dụ `git push origin v1.0`). Muốn giới hạn thì dùng bộ lọc `branches` ở [mục 5](#5-chọn-event).
 - `jobs:` mở danh sách job. `hello` là tên job do bạn đặt.
 - `runs-on: ubuntu-latest`: xin một runner chạy Ubuntu, bản mới nhất GitHub hỗ trợ. `runs-on` = *chạy trên*.
 - `steps:` danh sách bước. Mỗi bước có `name` (tên hiện trong log) và **một trong hai**:
   - `uses:` dùng một action có sẵn;
   - `run:` chạy lệnh shell (trên Ubuntu là `bash`).
-- `uses: actions/checkout@v7`: action **checkout** (*lấy ra*, giống `git checkout`) clone repo của bạn vào runner. Nhớ lại bài trước: runner trống trơn, thiếu bước này thì `ls -la` chỉ thấy thư mục rỗng. Cách đọc: `actions` là chủ (tài khoản GitHub), `checkout` là tên repo của action, `@v7` là **phiên bản**. Luôn ghi phiên bản để workflow không tự đổi hành vi khi action ra bản mới.
+- `uses: actions/checkout@v7`: action **checkout** (*lấy ra*, giống `git checkout`) clone repo của bạn vào runner. Nhớ lại [bài trước](01-what-is-actions.md#3-runner-khác-máy-của-bạn-ở-đâu): runner trống trơn, thiếu bước này thì `ls -la` chỉ thấy thư mục rỗng. Cách đọc: `actions` là chủ (tài khoản GitHub), `checkout` là tên repo của action, `@v7` là **phiên bản**. Luôn ghi phiên bản để workflow không tự đổi hành vi khi action ra bản mới.
 - `run: echo "..."`: in một dòng chữ ra log.
 - `run: ls -la`: liệt kê file (`ls` = *list*, `-l` = dạng dài, `-a` = *all*, kể cả file ẩn). Bạn sẽ thấy `.git`, `.github`, `index.html`… chứng tỏ checkout đã chạy.
 
@@ -130,7 +130,7 @@ Xin chào từ ten-ban/portfolio, commit 134130cedc6d21de4fc7d3d5b32e02055f8aceb
 **Đọc hiểu**
 
 - Dòng `Run echo ...` là lệnh runner **nhận được**: biểu thức `${{ }}` đã được thay bằng giá trị thật từ trước. Runner không hề thấy chữ `${{ github.repository }}`.
-- `shell: /usr/bin/bash -e {0}`: runner chạy lệnh bằng bash; `-e` nghĩa là dừng ngay khi có lệnh lỗi (bài sau).
+- `shell: /usr/bin/bash -e {0}`: runner chạy lệnh bằng bash; `-e` nghĩa là dừng ngay khi có lệnh lỗi ([bài sau](03-read-the-log.md#2-exit-code-cách-máy-nói-xong-hay-hỏng)).
 - Dòng cuối là output của `echo`.
 
 Repo **public** chạy Actions miễn phí. Repo private dùng vào số phút miễn phí hằng tháng của tài khoản.
@@ -152,7 +152,7 @@ on:
 **Đọc hiểu**
 
 - `branches: [main]`: bộ lọc. Push lên nhánh khác thì không chạy. `[main]` là cách viết danh sách trên một dòng.
-- `pull_request`: chạy khi có pull request vào repo, và mỗi lần push thêm commit lên nhánh của PR. Chương 3 dùng nó cho CI.
+- `pull_request`: chạy khi có pull request vào repo, và mỗi lần push thêm commit lên nhánh của PR. [Chương 3](../../03-ci-tests/lessons/02-ci-workflow.md) dùng nó cho CI.
 - `workflow_dispatch` (*dispatch* = *gửi đi, phát lệnh*): hiện nút **Run workflow** trong tab Actions để bạn tự bấm chạy. Rất tiện khi thử.
 - `schedule` chạy theo giờ hẹn. Năm ô trong `cron` là phút, giờ, ngày, tháng, thứ, tính theo giờ **UTC** (giờ Việt Nam = UTC + 7).
 
@@ -187,7 +187,7 @@ Trong nhóm, file workflow được review như code: nó nằm trong repo, đi 
 | Tab Actions không có lần chạy nào | File sai thư mục hoặc sai đuôi | Đường dẫn phải là `.github/workflows/<tên>.yml` |
 | `Invalid workflow file`, kèm `You have an error in your yaml syntax on line N` | Lỗi YAML | Mở dòng N của file; thường là Tab, thiếu dấu cách sau `:`, hoặc `: ` nằm trong lệnh `run` một dòng |
 | `ls -la` chỉ thấy `.` và `..` | Thiếu step checkout | Thêm `uses: actions/checkout@v7` làm step đầu |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

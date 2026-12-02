@@ -113,7 +113,7 @@ Khi muốn thấy đủ kết quả của mọi phiên bản:
 
 ## 5. Sai lầm thường gặp: required check biến mất
 
-Ruleset ở chương 3 bắt buộc check tên `test`. Sau khi thêm matrix, **không còn check nào tên đúng `test`**: chỉ có `test (22)`, `test (24)`, `test (26)`. PR sẽ treo ở **Expected — Waiting for status to be reported**.
+Ruleset ở [chương 3](../../03-ci-tests/lessons/03-status-checks.md#3-bật-ruleset-từng-bước) bắt buộc check tên `test`. Sau khi thêm matrix, **không còn check nào tên đúng `test`**: chỉ có `test (22)`, `test (24)`, `test (26)`. PR sẽ treo ở **Expected — Waiting for status to be reported**.
 
 ```mermaid
 flowchart LR
@@ -124,7 +124,7 @@ flowchart LR
 
 Cách sửa: **Settings** → **Rules** → **Rulesets** → `bao-ve-main` → trong **Require status checks to pass**, xóa `test`, thêm `test (22)`, `test (24)`, `test (26)` (chúng hiện trong ô tìm sau khi đã chạy một lần).
 
-Bẫy ngược lại, gặp khi chạy thử thật: nếu repo còn **một workflow khác có job tên `test`** (ví dụ `report.yml` ở bài 3 của chương này), check `test` của workflow đó vẫn xuất hiện, ruleset thấy "đã có check `test` xanh" và PR **không** treo. Trông như không sao, nhưng luật đang kiểm tra nhầm workflow. Vì vậy sửa ruleset theo tên mới ngay khi đổi tên job, đừng đợi PR treo mới sửa.
+Bẫy ngược lại, gặp khi chạy thử thật: nếu repo còn **một workflow khác có job tên `test`** (ví dụ `report.yml` ở [bài 3 của chương này](03-artifacts.md)), check `test` của workflow đó vẫn xuất hiện, ruleset thấy "đã có check `test` xanh" và PR **không** treo. Trông như không sao, nhưng luật đang kiểm tra nhầm workflow. Vì vậy sửa ruleset theo tên mới ngay khi đổi tên job, đừng đợi PR treo mới sửa.
 
 ## 6. Ngoài thực tế
 
@@ -134,10 +134,10 @@ Thư viện mã nguồn mở thường test trên mọi phiên bản Node còn h
 
 | Lỗi | Vì sao | Cách sửa |
 | --- | --- | --- |
-| Chỉ có 1 job thay vì 3 | `matrix` không nằm trong `strategy`, hoặc giá trị không phải danh sách | So thụt lề với mục 2 |
+| Chỉ có 1 job thay vì 3 | `matrix` không nằm trong `strategy`, hoặc giá trị không phải danh sách | So thụt lề với [mục 2](#2-viết-matrix) |
 | `setup-node` cài sai bản | Quên đổi `node-version: 24` thành `${{ matrix.node-version }}` | Sửa input |
-| PR treo ở **Expected** | Required check vẫn là `test` | Làm mục 5 |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| PR treo ở **Expected** | Required check vẫn là `test` | Làm [mục 5](#5-sai-lầm-thường-gặp-required-check-biến-mất) |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

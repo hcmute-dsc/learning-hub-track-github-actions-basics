@@ -15,7 +15,7 @@ terms: [environment variable, env, vars, scope]
 
 # Biến môi trường và biến cấu hình (env, vars)
 
-Workflow hay cần những giá trị có thể đổi: tên site, phiên bản Node, địa chỉ server. Viết thẳng giá trị đó ở nhiều chỗ thì khi đổi phải sửa nhiều chỗ và dễ sót. Chương này dạy ba "ngăn kéo" để cất giá trị: `env`, `vars` và (bài sau) `secrets`.
+Workflow hay cần những giá trị có thể đổi: tên site, phiên bản Node, địa chỉ server. Viết thẳng giá trị đó ở nhiều chỗ thì khi đổi phải sửa nhiều chỗ và dễ sót. Chương này dạy ba "ngăn kéo" để cất giá trị: `env`, `vars` và ([bài sau](02-secrets.md)) `secrets`.
 
 ## 1. Biến môi trường là gì
 
@@ -72,7 +72,7 @@ jobs:
 
 **Đọc hiểu**
 
-- `on: workflow_dispatch`: chỉ chạy khi bấm **Run workflow** (chương 1). Tiện để thử, không chạy mỗi lần push.
+- `on: workflow_dispatch`: chỉ chạy khi bấm **Run workflow** ([chương 1](../../01-actions-basics/lessons/02-first-workflow.md#5-chọn-event)). Tiện để thử, không chạy mỗi lần push.
 - `env:` ở cấp workflow tạo `GREETING`; ở cấp job tạo `TARGET`; ở cấp step tạo `NAME`.
 - `run: echo "$GREETING $NAME ..."`: bash thay `$GREETING`, `$NAME`, `$TARGET`, `$GITHUB_SHA` bằng giá trị lúc chạy. Log in `Xin chào An từ runner, commit 3f2a9c…`.
 - Step thứ hai in `NAME bây giờ là ''`: `NAME` chỉ sống trong step đầu. Mỗi step là một tiến trình shell riêng; khi step xong, biến của nó mất.
@@ -95,7 +95,7 @@ Cùng một tên khai báo ở nhiều cấp thì cấp **gần nhất** thắng
 | Dùng được ở đâu | Chỉ trong `run` | Mọi chỗ nhận biểu thức: `with:`, `if:`, `name:`… |
 | Ví dụ | `run: echo "$NAME"` | `with: node-version: ${{ env.NODE_VERSION }}` |
 
-Quy tắc đơn giản cho track này: **trong `run`, đọc bằng `$TEN`**. Ngoài `run` (ví dụ input `with:` của action), dùng `${{ env.TEN }}`. Chương 7 giải thích vì sao thói quen này giúp tránh một lỗ hổng bảo mật.
+Quy tắc đơn giản cho track này: **trong `run`, đọc bằng `$TEN`**. Ngoài `run` (ví dụ input `with:` của action), dùng `${{ env.TEN }}`. [Chương 7](../../07-workflow-security/lessons/03-script-injection.md) giải thích vì sao thói quen này giúp tránh một lỗ hổng bảo mật.
 
 ## 4. Biến cấu hình `vars`: giá trị nằm ngoài file workflow
 
@@ -120,7 +120,7 @@ Thêm step thứ ba vào job `show`:
 **Đọc hiểu**
 
 - `${{ vars.SITE_NAME }}`: GitHub lấy giá trị từ Settings, đặt vào biến môi trường `SITE_NAME` của step.
-- `run` đọc nó bằng `$SITE_NAME`, đúng quy tắc ở mục 3.
+- `run` đọc nó bằng `$SITE_NAME`, đúng quy tắc ở [mục 3](#3-hai-cách-đọc-biến-ten-và--envten-).
 - `run: |` rồi viết lệnh ở dòng dưới: bắt buộc ở đây vì lệnh có `: ` (dấu hai chấm rồi dấu cách) trong chữ `Tên site: `. Viết trên một dòng thì YAML tưởng đó là một cặp `khóa: giá trị` mới và báo lỗi.
 - Biến chưa tạo thì `${{ vars.SITE_NAME }}` thành chuỗi rỗng, **không báo lỗi**. Log in `Tên site: ` là dấu hiệu bạn gõ sai tên.
 
@@ -128,7 +128,7 @@ Bấm **Run workflow**, xem log. Rồi sửa giá trị trong Settings, chạy l
 
 ## 5. Chọn ngăn kéo nào
 
-| | `env` trong YAML | `vars` | `secrets` (bài sau) |
+| | `env` trong YAML | `vars` | `secrets` ([bài sau](02-secrets.md)) |
 | --- | --- | --- | --- |
 | Nằm ở | File workflow, trong Git | Settings của repo | Settings, **mã hóa** |
 | Ai đọc được giá trị | Ai đọc được repo | Người có quyền vào Settings, và **ai đọc được log** (repo public: mọi người) | Không ai đọc lại được, kể cả bạn |
@@ -150,7 +150,7 @@ Câu hỏi để chọn: "**Lộ giá trị này ra có sao không?**" Có sao �
 
 ## 7. Ngoài thực tế
 
-Ở công ty, cùng một workflow thường deploy lên nhiều nơi (staging để thử, production cho người dùng thật). Thay vì chép hai file workflow, người ta để địa chỉ server, tên miền… trong `vars` của từng môi trường (bài 3 của chương). Đổi server thì người vận hành sửa Settings, lập trình viên không cần mở PR.
+Ở công ty, cùng một workflow thường deploy lên nhiều nơi (staging để thử, production cho người dùng thật). Thay vì chép hai file workflow, người ta để địa chỉ server, tên miền… trong `vars` của từng môi trường ([bài 3 của chương](03-environments.md)). Đổi server thì người vận hành sửa Settings, lập trình viên không cần mở PR.
 
 ## 8. Khi bị lỗi
 
@@ -158,8 +158,8 @@ Câu hỏi để chọn: "**Lộ giá trị này ra có sao không?**" Có sao �
 | --- | --- | --- |
 | Biến in ra rỗng | Sai tên, sai scope, hoặc `vars` chưa tạo | So tên từng chữ (phân biệt hoa thường), xem biến khai báo ở cấp nào |
 | Không thấy nút **Run workflow** | Workflow chưa nằm trên nhánh mặc định | Merge file workflow vào `main` |
-| `git push` lên `main` bị từ chối với `GH013` | Ruleset ở chương 3 bắt buộc qua PR | Tạo nhánh, push nhánh, mở PR, merge khi CI xanh |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| `git push` lên `main` bị từ chối với `GH013` | Ruleset ở [chương 3](../../03-ci-tests/lessons/03-status-checks.md) bắt buộc qua PR | Tạo nhánh, push nhánh, mở PR, merge khi CI xanh |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

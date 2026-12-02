@@ -101,7 +101,7 @@ Error: Process completed with exit code 2.
 | `Invalid workflow file` và `You have an error in your yaml syntax on line N` trên trang lần chạy; lần chạy mang tên đường dẫn file | Lỗi YAML ở dòng N: thụt lề sai, dùng Tab, thiếu dấu `:`, hoặc `: ` trong lệnh `run` một dòng |
 | `No such file or directory` | Quên step `actions/checkout`, hoặc sai đường dẫn (Linux phân biệt hoa thường: `Index.html` khác `index.html`) |
 | `command not found` (exit code 127) | Lệnh không có trên runner, hoặc gõ sai tên |
-| Exit code 1 mà không rõ lý do | Thêm `set -x` ở đầu `run` để in từng lệnh trước khi chạy (đừng làm vậy ở step có secret, chương 4) |
+| Exit code 1 mà không rõ lý do | Thêm `set -x` ở đầu `run` để in từng lệnh trước khi chạy (đừng làm vậy ở step có secret, [chương 4](../../04-variables-secrets/lessons/02-secrets.md#4-masking-bị-lọt-thế-nào)) |
 
 ## 6. Sửa và chạy lại
 
@@ -141,7 +141,7 @@ Trong nhóm, khi CI đỏ trên pull request của bạn, người review thư�
 | --- | --- | --- |
 | Không tìm thấy dòng nguyên nhân | Đang đọc step xám hoặc đọc từ trên xuống | Mở step **đỏ đầu tiên**, đọc từ dưới lên |
 | Re-run mãi vẫn đỏ | Lỗi thật, không phải lỗi tạm thời | Sửa theo dòng nguyên nhân |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

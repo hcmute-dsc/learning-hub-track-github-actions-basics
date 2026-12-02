@@ -23,7 +23,7 @@ Code trong một PR từ fork là **untrusted** (*không đáng tin*): do ngư�
 
 Vì vậy với event `pull_request` từ fork, GitHub tự áp ba lớp bảo vệ:
 
-- workflow **không nhận** secret của repo bạn (chương 4, mục "Ai không nhận được secret");
+- workflow **không nhận** secret của repo bạn ([chương 4, mục "Ai không nhận được secret"](../../04-variables-secrets/lessons/02-secrets.md#5-ai-không-nhận-được-secret));
 - GITHUB_TOKEN **chỉ có quyền đọc**, dù workflow xin `pull-requests: write` hay `contents: write`;
 - với người lần đầu đóng góp, workflow **chờ** maintainer bấm **Approve and run** mới chạy (tuỳ cài đặt **Settings** → **Actions** → **General** → **Approval for running fork pull request workflows**).
 
@@ -89,9 +89,9 @@ sequenceDiagram
 
 | Việc cần làm trên PR | Event nên dùng |
 | --- | --- |
-| Build, test, **lint** (*soi lỗi*: chạy công cụ đọc code tìm lỗi và chỗ viết sai quy ước, như actionlint ở chương 1) code của PR | `pull_request` |
+| Build, test, **lint** (*soi lỗi*: chạy công cụ đọc code tìm lỗi và chỗ viết sai quy ước, như actionlint ở [chương 1](../../01-actions-basics/lessons/03-read-the-log.md#7-bắt-lỗi-trước-khi-push)) code của PR | `pull_request` |
 | Gắn nhãn, bình luận, **không** đụng code của PR | `pull_request_target` cũng được, nhưng không checkout `head`, không chạy script nào từ PR |
-| Vừa chạy code PR, vừa cần secret | Tách hai bước: test bằng `pull_request`; phần cần secret chỉ chạy sau khi merge (`push` lên `main`) hoặc sau khi maintainer duyệt (environment, chương 4) |
+| Vừa chạy code PR, vừa cần secret | Tách hai bước: test bằng `pull_request`; phần cần secret chỉ chạy sau khi merge (`push` lên `main`) hoặc sau khi maintainer duyệt (environment, [chương 4](../../04-variables-secrets/lessons/03-environments.md)) |
 
 **Quy tắc cho track này:** dùng `pull_request` để kiểm tra PR. **Không dùng `pull_request_target`.** Cả dự án cuối cũng vậy.
 
@@ -99,7 +99,7 @@ sequenceDiagram
 
 | Nghĩ sai | Thật ra |
 | --- | --- |
-| "Repo của tôi nhỏ, chẳng ai tấn công." | Bot quét GitHub tự động tìm workflow có mẫu ở mục 3, không cần biết bạn là ai. |
+| "Repo của tôi nhỏ, chẳng ai tấn công." | Bot quét GitHub tự động tìm workflow có mẫu ở [mục 3](#3-mẫu-nguy-hiểm-pwn-request), không cần biết bạn là ai. |
 | "Tôi kiểm tra `if: github.actor == 'an'` là đủ." | Điều kiện kiểu này dễ bị qua mặt (ví dụ khi bạn chạy lại một job do người khác kích hoạt). Đừng dựa vào nó để chạy code lạ với secret. |
 | "Đổi `pull_request` sang `pull_request_target` để PR từ fork có secret là xong." | Đó chính là cách tạo ra pwn request. |
 
@@ -114,7 +114,7 @@ Dự án mã nguồn mở nhận PR từ người lạ mỗi ngày. Họ chạy 
 | PR từ fork: step dùng secret báo rỗng | Đúng thiết kế: fork không nhận secret | Đừng cần secret khi test PR; chuyển phần đó sang sau khi merge |
 | PR từ fork: `Resource not accessible by integration` khi bình luận | Token của PR từ fork chỉ đọc | Bỏ việc bình luận trên PR từ fork, hoặc hỏi mentor cách làm an toàn |
 | Workflow của PR từ fork không chạy | Đang chờ maintainer duyệt (người mới) | Maintainer bấm **Approve and run** sau khi đọc diff |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

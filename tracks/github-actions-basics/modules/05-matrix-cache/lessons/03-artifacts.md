@@ -15,11 +15,11 @@ terms: [upload-artifact, download-artifact, retention, pipefail, always]
 
 # Artifact: chuyển file giữa các job
 
-Chương 2 đã gặp artifact: `upload-pages-artifact` nén trang web để Pages lấy. Bài này dùng artifact cho mọi loại file: báo cáo test, bản build, ảnh chụp màn hình lỗi.
+[Chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md) đã gặp artifact: `upload-pages-artifact` nén trang web để Pages lấy. Bài này dùng artifact cho mọi loại file: báo cáo test, bản build, ảnh chụp màn hình lỗi.
 
 ## 1. Bản chất: artifact là bưu kiện gửi qua GitHub
 
-Hai job chạy trên hai runner khác nhau, không chung ổ đĩa (chương 1). Muốn job A đưa một file cho job B, A phải **gửi file lên GitHub**, B **tải về**. Giống gửi bưu kiện: người gửi dán nhãn tên, bưu cục giữ hộ, người nhận đọc đúng tên để lấy.
+Hai job chạy trên hai runner khác nhau, không chung ổ đĩa ([chương 1](../../01-actions-basics/lessons/01-what-is-actions.md#4-workflow-job-step-lồng-nhau-thế-nào)). Muốn job A đưa một file cho job B, A phải **gửi file lên GitHub**, B **tải về**. Giống gửi bưu kiện: người gửi dán nhãn tên, bưu cục giữ hộ, người nhận đọc đúng tên để lấy.
 
 ```mermaid
 sequenceDiagram
@@ -95,7 +95,7 @@ jobs:
   - Có ống `|` thì exit code của cả dòng là của lệnh **cuối** (`tee`, gần như luôn thành công). Test trượt mà step vẫn xanh: đúng cái bẫy CI phải tránh.
 - `shell: bash`: chọn shell cho step. Không ghi `shell`, runner Linux chạy `bash -e` (dừng khi có lệnh lỗi) nhưng **không** bật **pipefail** (*ống hỏng thì báo hỏng*). Ghi rõ `shell: bash` thì GitHub chạy `bash --noprofile --norc -eo pipefail`: lệnh nào trong ống đỏ thì cả dòng đỏ. Nhờ dòng này, test trượt vẫn làm step đỏ. Thiếu nó, step luôn xanh dù test trượt.
   Bạn kiểm tra được trong log: mở step, dòng `shell:` ngay dưới lệnh cho biết runner chạy kiểu gì. Không ghi `shell` thì thấy `shell: /usr/bin/bash -e {0}`; ghi `shell: bash` thì thấy `shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}`.
-- `if: always()`: hàm **always** (*luôn luôn*): chạy step này **kể cả khi step trước đỏ**. Bình thường step sau bị bỏ qua khi có step đỏ (chương 1). Báo cáo test hữu ích nhất đúng lúc test đỏ, nên phải upload cả khi đỏ.
+- `if: always()`: hàm **always** (*luôn luôn*): chạy step này **kể cả khi step trước đỏ**. Bình thường step sau bị bỏ qua khi có step đỏ ([chương 1](../../01-actions-basics/lessons/03-read-the-log.md)). Báo cáo test hữu ích nhất đúng lúc test đỏ, nên phải upload cả khi đỏ.
 - `actions/upload-artifact@v7` với:
   - `name: test-report`: nhãn của bưu kiện, job khác dùng tên này để lấy;
   - `path: test-report.txt`: file (hoặc thư mục, hoặc mẫu như `reports/*.txt`) cần gửi;
@@ -110,7 +110,7 @@ Khi `test` đỏ, job `summary` bị bỏ qua (vì `needs`), nhưng artifact **v
 
 Hai thứ đều "cất file trên GitHub", nên rất hay bị nhầm:
 
-| | Cache (bài trước) | Artifact |
+| | Cache ([bài trước](02-cache.md)) | Artifact |
 | --- | --- | --- |
 | Mục đích | **Tăng tốc**: khỏi tải lại thư viện | **Giữ kết quả**: chuyển file giữa job, cho người tải |
 | Mất đi thì sao | Không sao, chỉ chậm hơn | Job sau hỏng, người dùng không có file |
@@ -157,7 +157,7 @@ Nhóm làm ứng dụng thường có job `build` upload bản build, rồi các
 | `No files were found with the provided path` (cảnh báo) | Sai `path`, hoặc file chưa được tạo vì step trước đỏ sớm | Kiểm tra tên file; xem step tạo file có chạy không |
 | `Artifact not found` ở download | Sai tên, hoặc job upload chưa chạy (thiếu `needs`) | Tên phải giống hệt; thêm `needs` |
 | `Conflict: an artifact with this name already exists` | Hai job trong matrix dùng cùng tên | Đưa `${{ matrix.<tên> }}` vào `name` |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

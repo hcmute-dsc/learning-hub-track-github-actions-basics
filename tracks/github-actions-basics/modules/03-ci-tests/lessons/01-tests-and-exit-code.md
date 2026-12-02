@@ -15,9 +15,9 @@ terms: [test, assertion, npm, package.json, lockfile]
 
 # Một project Node nhỏ có test
 
-Chương 2 đã có một kiểu kiểm tra tự động: link hỏng. Với code, kiểm tra quan trọng nhất là **test**. Chương này dựng một project Node.js nhỏ có test, rồi để GitHub chạy test đó trên mỗi pull request.
+[Chương 2](../../02-deploy-pages/lessons/02-link-check.md) đã có một kiểu kiểm tra tự động: link hỏng. Với code, kiểm tra quan trọng nhất là **test**. Chương này dựng một project Node.js nhỏ có test, rồi để GitHub chạy test đó trên mỗi pull request.
 
-Bạn không cần biết nhiều JavaScript. Code chỉ vài dòng, và mỗi dòng đều được giải thích. Cần cài **Node.js** trước (tab **Cài đặt**, mục 2).
+Bạn không cần biết nhiều JavaScript. Code chỉ vài dòng, và mỗi dòng đều được giải thích. Cần cài **Node.js** trước (tab [**Chuẩn bị máy**, mục 2](../../../docs/setup.md#nodejs-từ-chương-3)).
 
 ## 1. Test là gì
 
@@ -206,7 +206,7 @@ test at test/grade.test.js:14:1
 - Hai dòng `actual:` và `expected:` nói lại điều đó, và **luôn có** trong log. Phần so sánh phía trên thì đổi kiểu tùy phiên bản Node và độ dài chuỗi: có lúc là `+ actual - expected` như trên, có lúc gọn một dòng như `'Khá' !== 'Giỏi'`, trong terminal có màu thì chữ được tô màu từng ký tự. Không chắc thì tìm hai dòng `actual:` / `expected:`.
 - Số `1` cuối cùng là exit code (in bởi dòng `echo`). **Test trượt thì `npm test` trả về khác 0.**
 
-Đây là mảnh ghép nối chương 1 với chương này: runner thấy exit code khác 0 nên đánh step đỏ. Test trượt → `npm test` trả về 1 → step đỏ → job đỏ → pull request hiện dấu X.
+Đây là mảnh ghép nối [chương 1](../../01-actions-basics/lessons/03-read-the-log.md#2-exit-code-cách-máy-nói-xong-hay-hỏng) với chương này: runner thấy exit code khác 0 nên đánh step đỏ. Test trượt → `npm test` trả về 1 → step đỏ → job đỏ → pull request hiện dấu X.
 
 ```mermaid
 flowchart LR
@@ -234,10 +234,10 @@ flowchart LR
 
 | Lỗi | Vì sao | Cách sửa |
 | --- | --- | --- |
-| `npm: command not found` / `'npm' is not recognized` | Chưa cài Node.js, hoặc chưa mở lại terminal sau khi cài | Làm mục 2 tab **Cài đặt**, mở terminal mới |
-| `Cannot find module '../src/grade.js'` | Sai tên thư mục hoặc tên file | So lại với cây thư mục ở mục 2 |
-| `tests 0` | Node không tìm thấy file test nào: sai tên, sai thư mục, hoặc chạy lệnh ở ngoài thư mục project | Đặt file đúng `test/grade.test.js` như cây ở mục 2, và chạy `npm test` trong thư mục `diem-trung-binh` |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| `npm: command not found` / `'npm' is not recognized` | Chưa cài Node.js, hoặc chưa mở lại terminal sau khi cài | Làm [mục 2 tab **Chuẩn bị máy**](../../../docs/setup.md#nodejs-từ-chương-3), mở terminal mới |
+| `Cannot find module '../src/grade.js'` | Sai tên thư mục hoặc tên file | So lại với cây thư mục ở [mục 2](#2-tạo-project) |
+| `tests 0` | Node không tìm thấy file test nào: sai tên, sai thư mục, hoặc chạy lệnh ở ngoài thư mục project | Đặt file đúng `test/grade.test.js` như cây ở [mục 2](#2-tạo-project), và chạy `npm test` trong thư mục `diem-trung-binh` |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

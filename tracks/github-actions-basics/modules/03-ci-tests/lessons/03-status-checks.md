@@ -15,7 +15,7 @@ terms: [status check, required check, ruleset, branch protection, badge]
 
 # Status check và required check: chặn merge khi CI đỏ
 
-Bài trước, CI đỏ hiện trên PR. Nhưng nút **Merge pull request** vẫn bấm được! CI chỉ **báo**, chưa **chặn**. Bài này biến lời báo thành luật.
+[Bài trước](02-ci-workflow.md), CI đỏ hiện trên PR. Nhưng nút **Merge pull request** vẫn bấm được! CI chỉ **báo**, chưa **chặn**. Bài này biến lời báo thành luật.
 
 ## 1. Status check là gì, gắn vào đâu
 
@@ -66,14 +66,14 @@ Làm trong repo `diem-trung-binh` (cần quyền admin, repo của bạn thì b�
 
 **Đọc hiểu**
 
-- Check chỉ hiện trong ô tìm khi nó đã chạy ít nhất một lần gần đây. Vì thế phải làm bài trước xong rồi mới bật ruleset.
+- Check chỉ hiện trong ô tìm khi nó đã chạy ít nhất một lần gần đây. Vì thế phải làm [bài trước](02-ci-workflow.md) xong rồi mới bật ruleset.
 - Tên check là tên **job** (`test`), không phải tên file (`ci.yml`) hay tên workflow (`CI`). Đổi tên job sau này thì phải sửa ruleset.
 - Mục **Bypass list** (*danh sách được vượt luật*) để trống: kể cả bạn, chủ repo, cũng phải theo luật (lần chạy thử xác nhận: push thẳng của chủ repo cũng bị từ chối). Đừng tự thêm mình vào đó: luật có ý nghĩa khi áp cho mọi người.
-- Tên check là tên job ở **bất kỳ** workflow nào. Nếu hai workflow cùng có job tên `test`, check nào xanh cũng làm luật hài lòng. Đặt tên job khác nhau để luật kiểm tra đúng thứ bạn muốn (chương 5 có ví dụ).
+- Tên check là tên job ở **bất kỳ** workflow nào. Nếu hai workflow cùng có job tên `test`, check nào xanh cũng làm luật hài lòng. Đặt tên job khác nhau để luật kiểm tra đúng thứ bạn muốn ([chương 5](../../05-matrix-cache/lessons/01-matrix.md#5-sai-lầm-thường-gặp-required-check-biến-mất) có ví dụ).
 
 ## 4. Thử lại
 
-Mở lại một PR làm test đỏ (như bài trước). Lần này nút merge bị khóa, kèm dòng **Merging is blocked** và check `test` có nhãn **Required**. Sửa cho xanh: nút mở lại.
+Mở lại một PR làm test đỏ (như [bài trước](02-ci-workflow.md#4-thử-một-pr-có-test-đỏ)). Lần này nút merge bị khóa, kèm dòng **Merging is blocked** và check `test` có nhãn **Required**. Sửa cho xanh: nút mở lại.
 
 Thử `git push` thẳng lên `main` từ máy:
 
@@ -110,7 +110,7 @@ git push
 **Đọc hiểu**
 
 - `![CI](...badge.svg)` là ảnh; bọc trong `[...](...)` để bấm vào ảnh thì mở trang workflow.
-- `ci.yml` là **tên file** workflow (khác với tên check ở mục 3).
+- `ci.yml` là **tên file** workflow (khác với tên check ở [mục 3](#3-bật-ruleset-từng-bước)).
 - Cũng lấy được từ tab **Actions** → chọn workflow **CI** → nút **…** → **Create status badge**.
 
 ## 6. Sai lầm thường gặp
@@ -131,7 +131,7 @@ Hầu hết các nhóm đặt cho `main`: bắt buộc qua PR, bắt buộc CI x
 | --- | --- | --- |
 | Không thấy mục **Rules** trong Settings | Không có quyền admin | Làm trên repo của chính bạn |
 | `GH013` khi push lên nhánh khác `main` | Target của ruleset rộng hơn ý muốn | Sửa **Target branches** chỉ còn nhánh mặc định |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

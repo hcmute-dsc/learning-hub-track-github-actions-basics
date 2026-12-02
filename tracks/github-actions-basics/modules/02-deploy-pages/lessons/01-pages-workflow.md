@@ -53,7 +53,7 @@ Với địa chỉ thứ hai, trang nằm trong thư mục con `/portfolio/`. D�
 
 ## 3. Workflow
 
-Tạo `.github/workflows/pages.yml`. Bản này chỉ có job deploy; bài sau thêm job kiểm tra link.
+Tạo `.github/workflows/pages.yml`. Bản này chỉ có job deploy; [bài sau](02-link-check.md) thêm job kiểm tra link.
 
 ```yaml
 name: Deploy Pages
@@ -107,11 +107,11 @@ jobs:
 - `permissions` (*quyền*): mỗi job nhận một "chìa khóa" tạm thời tên `GITHUB_TOKEN` để làm việc với repo. `permissions` nói chìa khóa đó mở được những gì. Ở cấp workflow, ta chỉ cho đọc code (`contents: read`); job `build` dùng mức này. Job `deploy` ghi `permissions` riêng, **thay hẳn** mức của workflow:
   - `pages: write`: được ghi lên GitHub Pages;
   - `id-token: write`: được xin một "giấy tờ tùy thân" chứng minh lần deploy đến từ đúng workflow này, để Pages tin.
-  Job `deploy` không checkout nên không cần `contents: read`. Chương 7 nói kỹ vì sao nên xin ít quyền nhất có thể.
+  Job `deploy` không checkout nên không cần `contents: read`. [Chương 7](../../07-workflow-security/lessons/01-permissions-token.md) nói kỹ vì sao nên xin ít quyền nhất có thể.
 - Job `build` lấy code, đọc cấu hình Pages, rồi nén trang thành artifact.
-- `needs: build` (*cần*): job `deploy` **chờ** job `build` xong và chỉ chạy khi `build` xanh. Không có dòng này, hai job chạy song song (chương 1) và `deploy` sẽ tìm artifact khi nó chưa có. Bài sau dùng `needs` kỹ hơn.
+- `needs: build` (*cần*): job `deploy` **chờ** job `build` xong và chỉ chạy khi `build` xanh. Không có dòng này, hai job chạy song song ([chương 1](../../01-actions-basics/lessons/01-what-is-actions.md#4-workflow-job-step-lồng-nhau-thế-nào)) và `deploy` sẽ tìm artifact khi nó chưa có. [Bài sau](02-link-check.md#2-ba-job-nối-nhau-bằng-needs) dùng `needs` kỹ hơn.
 - `concurrency` (*đồng thời*): hai lần push liền nhau thì lần sau **chờ** lần trước deploy xong (`cancel-in-progress: false` = không hủy lần đang chạy). Mọi lần chạy cùng `group: pages` xếp hàng một.
-- `environment` (*môi trường*): nơi code được deploy tới. GitHub tạo sẵn môi trường `github-pages` khi bật Pages, và mặc định chỉ cho nhánh `main` deploy vào đó. `url` hiện link trang ngay trên lần chạy. Chương 4 dạy cách thêm luật cho environment, ví dụ bắt người duyệt trước khi deploy.
+- `environment` (*môi trường*): nơi code được deploy tới. GitHub tạo sẵn môi trường `github-pages` khi bật Pages, và mặc định chỉ cho nhánh `main` deploy vào đó. `url` hiện link trang ngay trên lần chạy. [Chương 4](../../04-variables-secrets/lessons/03-environments.md) dạy cách thêm luật cho environment, ví dụ bắt người duyệt trước khi deploy.
 - `uses: actions/configure-pages@v6`: đọc cấu hình Pages của repo (địa chỉ trang…). Báo lỗi ngay nếu bạn chưa bật Pages.
 - `uses: actions/upload-pages-artifact@v5` với `with: path: .`: nén thư mục `.` (cả repo) thành artifact. `with:` là chỗ truyền **input** (*đầu vào*) cho action. File và thư mục bắt đầu bằng dấu chấm như `.github`, `.git` **không** bị đưa lên.
 - `id: deployment`: đặt tên cho step để chỗ khác nhắc tới nó. `${{ steps.deployment.outputs.page_url }}` đọc **output** (*đầu ra*) `page_url` của step đó.
@@ -139,13 +139,13 @@ Nếu tài khoản GitHub của bạn đã gắn tên miền riêng cho Pages, �
 
 | Lỗi trong log | Cách sửa |
 | --- | --- |
-| `Get Pages site failed` hoặc `Not Found` ở `configure-pages` | Chưa bật Pages với **Source: GitHub Actions** (mục 2) |
+| `Get Pages site failed` hoặc `Not Found` ở `configure-pages` | Chưa bật Pages với **Source: GitHub Actions** ([mục 2](#2-bật-pages)) |
 | `Branch "feat/..." is not allowed to deploy to github-pages due to environment protection rules.` | Chỉ `main` được deploy. Merge vào `main` trước. |
-| `No artifacts named "github-pages" were found for this workflow run` | Upload và deploy nằm trong cùng một job: tách thành hai job `build` và `deploy` như mục 3 |
-| `Multiple artifacts named "github-pages" were unexpectedly found` | Đã bấm **Re-run** một lần chạy có upload và deploy cùng job, nên có thêm artifact trùng tên: tách hai job như mục 3, rồi push hoặc **Run workflow** để có lần chạy mới |
+| `No artifacts named "github-pages" were found for this workflow run` | Upload và deploy nằm trong cùng một job: tách thành hai job `build` và `deploy` như [mục 3](#3-workflow) |
+| `Multiple artifacts named "github-pages" were unexpectedly found` | Đã bấm **Re-run** một lần chạy có upload và deploy cùng job, nên có thêm artifact trùng tên: tách hai job như [mục 3](#3-workflow), rồi push hoặc **Run workflow** để có lần chạy mới |
 | `Resource not accessible by integration` | Thiếu `pages: write` hoặc `id-token: write` trong `permissions` |
 | Trang hiện nhưng không có CSS/ảnh | Link bắt đầu bằng `/`, hoặc sai hoa thường (`Style.css` khác `style.css` trên máy chủ) |
-| Lỗi khác, hoặc chưa hiểu vì sao | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | Gửi link lần chạy cho mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

@@ -15,11 +15,11 @@ terms: [composite action, action.yml, shell]
 
 # Composite action: gom vài step thành một
 
-Reusable workflow (bài trước) dùng lại **cả một job**. Nhưng nhiều khi bạn chỉ muốn dùng lại **vài step** ở giữa một job: "cài Node, bật cache, chạy `npm ci`" xuất hiện trong job test, job build, job deploy. Đó là việc của **composite action** (*action ghép*: một action được ghép từ nhiều step).
+Reusable workflow ([bài trước](01-reusable-workflow.md)) dùng lại **cả một job**. Nhưng nhiều khi bạn chỉ muốn dùng lại **vài step** ở giữa một job: "cài Node, bật cache, chạy `npm ci`" xuất hiện trong job test, job build, job deploy. Đó là việc của **composite action** (*action ghép*: một action được ghép từ nhiều step).
 
 ## 1. Bản chất: tự viết một action như `actions/checkout`
 
-Từ chương 1 bạn đã dùng action của người khác bằng `uses:`. Composite action là **action của chính bạn**, viết bằng YAML, đặt ngay trong repo. Bên ngoài nhìn vào, nó chỉ là **một step**; bên trong nó chạy nhiều step.
+Từ [chương 1](../../01-actions-basics/lessons/02-first-workflow.md) bạn đã dùng action của người khác bằng `uses:`. Composite action là **action của chính bạn**, viết bằng YAML, đặt ngay trong repo. Bên ngoài nhìn vào, nó chỉ là **một step**; bên trong nó chạy nhiều step.
 
 ```mermaid
 flowchart LR
@@ -75,7 +75,7 @@ runs:
 
 ## 3. Dùng action
 
-Trong `node-test.yml` (bài trước), thay hai step setup-node và `npm ci` bằng một step:
+Trong `node-test.yml` ([bài trước](01-reusable-workflow.md#2-viết-workflow-được-gọi)), thay hai step setup-node và `npm ci` bằng một step:
 
 ```yaml
 jobs:
@@ -132,7 +132,7 @@ Các nhóm hay có một vài composite action nội bộ cho việc lặp lại
 | --- | --- | --- |
 | `Can't find 'action.yml', 'action.yaml' or 'Dockerfile'` | Chưa checkout, hoặc sai đường dẫn thư mục | Đặt checkout trước; đường dẫn tới thư mục chứa `action.yml` |
 | Lỗi nhắc tới `shell` | Step `run` trong action thiếu `shell` | Thêm `shell: bash` |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor của track, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#5-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

@@ -1,4 +1,4 @@
-Làm các bước dưới đây **một lần**, trước bài học đầu tiên. Mất khoảng 20–30 phút. Chương 1–2 chỉ cần mục 1 và VS Code; Node.js cần từ chương 3.
+Làm các bước dưới đây **một lần**, trước bài học đầu tiên. Mất khoảng 20–30 phút. [Chương 1–2](../modules/01-actions-basics/lessons/01-what-is-actions.md) chỉ cần [mục 1](#1-chuẩn-bị-chung) và VS Code; Node.js cần từ [chương 3](../modules/03-ci-tests/lessons/01-tests-and-exit-code.md).
 
 ## 1. Chuẩn bị chung
 
@@ -19,7 +19,7 @@ git config --global user.email "email-github-cua-ban@example.com"
 
 **Tài khoản GitHub** ([đăng ký](https://github.com/signup)), và tham gia **Discord của HCMUTE DSC** để hỏi bài. Track này cần bạn đã biết commit, push, tạo nhánh và mở pull request (track Git/GitHub của CLB).
 
-**Repo public.** Mọi bài thực hành dùng repo **public** trên tài khoản của bạn: GitHub Actions chạy miễn phí không giới hạn phút, và các tính năng ở chương 3–4 chỉ dùng được với tài khoản miễn phí khi repo là public (ruleset được áp dụng; required reviewers của environment với repo private còn cần gói GitHub Enterprise). Vì repo public ai cũng đọc được, **không bao giờ** để token, mật khẩu hay thông tin cá nhân trong repo; chương 4 dạy chỗ cất đúng.
+**Repo public.** Mọi bài thực hành dùng repo **public** trên tài khoản của bạn: GitHub Actions chạy miễn phí không giới hạn phút, và các tính năng ở [chương 3–4](../modules/03-ci-tests/lessons/03-status-checks.md) chỉ dùng được với tài khoản miễn phí khi repo là public (ruleset được áp dụng; required reviewers của environment với repo private còn cần gói GitHub Enterprise). Vì repo public ai cũng đọc được, **không bao giờ** để token, mật khẩu hay thông tin cá nhân trong repo; [chương 4](../modules/04-variables-secrets/lessons/02-secrets.md) dạy chỗ cất đúng.
 
 **Mấy lệnh khác nhau trên Windows** (gặp trong bài thì quay lại đây):
 
@@ -53,7 +53,7 @@ Cài xong, **đóng terminal và mở lại** để terminal thấy lệnh mới
 
 ### Docker (không bắt buộc)
 
-Chỉ dùng để chạy **actionlint** (chương 1, bài 3 và chương 7) trên máy. Không có Docker thì bỏ qua: extension VS Code đủ cho track, và mentor có thể chạy actionlint giúp bạn. Đã có Docker Desktop (ví dụ từ track Docker của CLB) thì dùng luôn.
+Chỉ dùng để chạy **actionlint** ([chương 1, bài 3](../modules/01-actions-basics/lessons/03-read-the-log.md#7-bắt-lỗi-trước-khi-push) và [chương 7](../modules/07-workflow-security/lessons/03-script-injection.md#5-để-máy-bắt-giúp-actionlint)) trên máy. Không có Docker thì bỏ qua: extension VS Code đủ cho track, và mentor có thể chạy actionlint giúp bạn. Đã có Docker Desktop (ví dụ từ track Docker của CLB) thì dùng luôn.
 
 ## 3. Tự kiểm tra
 
@@ -70,18 +70,18 @@ Kết quả mong đợi:
 - `v22.x`, `v24.x` hoặc mới hơn (số đầu là số chẵn từ 22 trở lên);
 - một số phiên bản npm, ví dụ `10.x` hoặc `11.x`.
 
-Thấy đủ là xong. Chưa tới chương 3 thì chưa cần Node.js.
+Thấy đủ là xong. Chưa tới [chương 3](../modules/03-ci-tests/lessons/01-tests-and-exit-code.md) thì chưa cần Node.js.
 
 ## 4. Khi bị lỗi
 
 | Lỗi | Cách sửa |
 | --- | --- |
 | `git: command not found` | Mở lại terminal sau khi cài; trên Windows, chọn "Git from the command line" khi cài |
-| `Author identity unknown` khi commit | Chạy hai lệnh `git config` ở mục 1 |
+| `Author identity unknown` khi commit | Chạy hai lệnh `git config` ở [mục 1](#1-chuẩn-bị-chung) |
 | `node`/`npm` không được nhận ra (`is not recognized`, `command not found`) | Đóng hết terminal và VS Code, mở lại. Vẫn lỗi trên Windows thì đăng xuất rồi đăng nhập lại |
 | `node --version` ra số lẻ (23, 25) hoặc dưới 22 | Cài lại bản LTS |
 | PowerShell báo `running scripts is disabled on this system` khi chạy `npm` | Chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` một lần, chọn `Y` |
-| `git push` bị từ chối với `GH013` (từ chương 3) | Repo có ruleset bắt buộc PR: tạo nhánh, push nhánh, mở PR |
+| `git push` bị từ chối với `GH013` (từ [chương 3](../modules/03-ci-tests/lessons/03-status-checks.md#3-bật-ruleset-từng-bước)) | Repo có ruleset bắt buộc PR: tạo nhánh, push nhánh, mở PR |
 
 ## 5. Hỏi ở đâu
 
@@ -93,4 +93,4 @@ Thấy đủ là xong. Chưa tới chương 3 thì chưa cần Node.js.
 
 Mọi người trong CLB theo [Quy tắc ứng xử](https://github.com/hcmute-dsc/.github/blob/master/CODE_OF_CONDUCT.md): không ai được chê câu hỏi của bạn, và câu hỏi riêng được giữ kín. Bị đối xử không đúng thì nhắn riêng Ban chủ nhiệm trên Discord.
 
-Khi hỏi, gửi kèm: bạn đang ở bài nào, **link lần chạy** trong tab Actions (hoặc lệnh đã chạy), và ảnh chụp lỗi. Nếu lỗi có token, mật khẩu hay webhook URL thì **che phần đó** trước khi gửi (chương 4, bài "Secrets", mục "Hỏi bài mà không lộ secret"). Link lần chạy thường an toàn để gửi: GitHub đã che secret thành `***` trong log, **miễn là** workflow không in secret đã bị biến đổi (đảo ngược, base64… xem chương 4). Thấy log có chuỗi lạ giống token thì đừng gửi link, hỏi riêng mentor.
+Khi hỏi, gửi kèm: bạn đang ở bài nào, **link lần chạy** trong tab Actions (hoặc lệnh đã chạy), và ảnh chụp lỗi. Nếu lỗi có token, mật khẩu hay webhook URL thì **che phần đó** trước khi gửi ([chương 4, bài "Secrets", mục "Hỏi bài mà không lộ secret"](../modules/04-variables-secrets/lessons/02-secrets.md#7-hỏi-bài-mà-không-lộ-secret)). Link lần chạy thường an toàn để gửi: GitHub đã che secret thành `***` trong log, **miễn là** workflow không in secret đã bị biến đổi (đảo ngược, base64… xem [chương 4](../modules/04-variables-secrets/lessons/02-secrets.md#4-masking-bị-lọt-thế-nào)). Thấy log có chuỗi lạ giống token thì đừng gửi link, hỏi riêng mentor.
