@@ -5,7 +5,7 @@
 uid: 01a20b90-13dd-7f20-b216-bbb999843176
 slug: github-actions-basics
 title: "GitHub Actions cơ bản"
-summary: "Cho GitHub tự làm việc thay bạn: chạy test trên mỗi pull request, deploy portfolio lên GitHub Pages, giữ secret an toàn, rồi ráp tất cả trong một dự án cuối nhẹ. Dành cho người đã biết Git và GitHub. Học xong thì đi tiếp track \"GitHub Actions trung cấp\" (matrix, cache, tái sử dụng, bảo mật workflow), hoặc track \"GitHub Actions và Docker\" (actions-docker)."
+summary: "Cho GitHub tự làm việc thay bạn: chạy test trên mỗi pull request, deploy portfolio lên GitHub Pages, giữ secret an toàn, rồi ráp tất cả trong một dự án cuối nhẹ. Dành cho người đã biết Git và GitHub. Học xong thì đi tiếp track \"GitHub Actions trung cấp\" (matrix, cache, tái sử dụng, bảo mật workflow)."
 language: vi
 level: beginner
 estimatedHours: 12
@@ -17,7 +17,7 @@ outcomes:
   - "Ráp các phần trên thành quy trình cho repo của mình: kiểm tra trên PR, chặn merge khi đỏ, deploy từ main, nộp bằng pull request"
 maintainers: [github:TienNHM]
 license: CC-BY-SA-4.0
-# Thứ tự trên trang danh sách track (nhỏ đứng trước). Ngay sau track actions-docker (300).
+# Thứ tự trên trang danh sách track (nhỏ đứng trước).
 position: 310
 # Chương 1, 2 lấy từ track actions-docker (cùng tác giả), viết lại và mở rộng.
 source: { repo: hcmute-dsc/learning-hub-track-actions-docker, commit: 5fae2266646948785b32bc59b47276809792b75a }
