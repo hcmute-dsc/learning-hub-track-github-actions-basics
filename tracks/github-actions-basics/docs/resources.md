@@ -23,5 +23,5 @@
 
 ## Track liên quan
 
-- [GitHub Actions và Docker: từ portfolio đến pipeline](/tracks/actions-docker): chương 1–2 và phần bảo mật của track này lấy từ đó; track kia đi tiếp sang Docker, Docker Compose và đẩy image lên GHCR.
+- [Docker và Compose cơ bản](/tracks/docker-basics): đóng gói ứng dụng thành image, chạy nhiều service bằng Docker Compose và đẩy image lên GHCR.
 - [Tự động hoá với Discord](/tracks/discord-webhook-automation): dùng secrets và workflow chạy theo lịch để gửi tin vào Discord.
