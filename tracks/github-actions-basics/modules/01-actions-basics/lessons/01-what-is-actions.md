@@ -106,8 +106,8 @@ flowchart TD
 | Nghĩ sai | Thật ra |
 | --- | --- |
 | "Runner có sẵn code của mình." | Runner trống trơn. Thiếu step `actions/checkout` thì lệnh nào đọc file cũng báo `No such file or directory`. |
-| "Lần chạy trước đã cài thư viện rồi, lần này khỏi cài." | Máy cũ đã bị xóa. Mỗi lần chạy phải cài lại ([chương 5](../../05-matrix-cache/lessons/02-cache.md) dùng cache để việc này nhanh hơn). |
-| "Hai job trong một workflow dùng chung file." | Mỗi job một máy riêng. Muốn chuyển file giữa job thì dùng artifact ([chương 5](../../05-matrix-cache/lessons/03-artifacts.md)). |
+| "Lần chạy trước đã cài thư viện rồi, lần này khỏi cài." | Máy cũ đã bị xóa. Mỗi lần chạy phải cài lại ([chương 1 của track GitHub Actions trung cấp](/lessons/6c589edd-777e-4828-8225-9e6649e5eaba) dùng cache để việc này nhanh hơn). |
+| "Hai job trong một workflow dùng chung file." | Mỗi job một máy riêng. Muốn chuyển file giữa job thì dùng artifact ([chương 1 của track GitHub Actions trung cấp](/lessons/48bb8d96-def8-4c04-a22a-702d5de27c6f)). |
 | "GitHub Actions chạy trên máy mình." | Chạy trên máy của GitHub. Máy bạn tắt cũng không sao. |
 
 ## 6. Ngoài thực tế

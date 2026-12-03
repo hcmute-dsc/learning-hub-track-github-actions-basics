@@ -120,7 +120,7 @@ Cùng lý do, những việc sau làm lộ secret dù có masking:
 | In secret qua `base64`, `rev`, cắt một nửa | Chuỗi đã đổi, không còn trùng |
 | Bật `set -x` trong step có secret | Bash in **từng lệnh** kèm giá trị biến trước khi chạy; thường bị che, nhưng không chắc với mọi dạng biến đổi |
 | Gửi secret tới một trang web lạ bằng `curl` | Không qua log; masking không liên quan |
-| Ghi secret ra file rồi upload thành artifact ([chương 5](../../05-matrix-cache/lessons/03-artifacts.md)) | Artifact không được che |
+| Ghi secret ra file rồi upload thành artifact ([chương 1 của track GitHub Actions trung cấp](/lessons/48bb8d96-def8-4c04-a22a-702d5de27c6f)) | Artifact không được che |
 
 Giá trị **tính ra từ** secret mà cũng cần giấu thì báo runner che thêm:
 
@@ -141,7 +141,7 @@ echo "::add-mask::$GIA_TRI_MOI"
 | PR từ **fork** (repo người khác chép từ repo của bạn) | **Không** | Người lạ có thể sửa workflow để in secret; GitHub chặn trước |
 | PR do Dependabot mở | Không (dùng bộ secret riêng của Dependabot) | Cùng lý do an toàn |
 
-[Chương 7](../../07-workflow-security/lessons/02-fork-pull-requests.md) nói kỹ về fork. Ở đây chỉ cần nhớ: workflow chạy trên PR từ fork thì `secrets.X` là chuỗi rỗng.
+[Chương 3 của track GitHub Actions trung cấp](/lessons/4d6cb8f0-571e-4d6f-b34b-f0e931f7601a) nói kỹ về fork. Ở đây chỉ cần nhớ: workflow chạy trên PR từ fork thì `secrets.X` là chuỗi rỗng.
 
 ## 6. Lỡ lộ secret thì sao
 

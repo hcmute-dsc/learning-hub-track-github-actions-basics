@@ -56,7 +56,7 @@ jobs:
 **Đọc hiểu**
 
 - `on: pull_request` và `push` lên `main`: chạy test trên mọi PR, và chạy lại sau khi merge vào `main` (để biết `main` luôn xanh).
-- `permissions: contents: read`: job chỉ cần đọc code ([chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md#4-đọc-hiểu) đã giải thích; [chương 7](../../07-workflow-security/lessons/01-permissions-token.md) nói kỹ).
+- `permissions: contents: read`: job chỉ cần đọc code ([chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md#4-đọc-hiểu) đã giải thích; [chương 3 của track GitHub Actions trung cấp](/lessons/178adbf7-679b-439e-af48-2f7ae7ca5da2) nói kỹ).
 - `actions/setup-node@v7`: action **setup-node** (*cài đặt Node*) cài đúng phiên bản Node.js lên runner. Runner Ubuntu có sẵn một bản Node, nhưng bản đó do GitHub chọn và có thể đổi bất cứ lúc nào. Tự ghi `node-version: 24` thì kết quả không phụ thuộc lựa chọn của GitHub.
 - `run: npm ci`: cài thư viện **đúng theo lockfile** (giải thích ở [mục 2](#2-npm-ci-khác-npm-install-ở-đâu)).
 - `run: npm test`: chạy test. Test trượt → exit code 1 → step đỏ ([bài trước](01-tests-and-exit-code.md#4-làm-test-đỏ-xem-exit-code)).

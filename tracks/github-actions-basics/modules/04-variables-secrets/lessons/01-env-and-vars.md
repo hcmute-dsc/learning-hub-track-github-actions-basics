@@ -95,7 +95,7 @@ Cùng một tên khai báo ở nhiều cấp thì cấp **gần nhất** thắng
 | Dùng được ở đâu | Chỉ trong `run` | Mọi chỗ nhận biểu thức: `with:`, `if:`, `name:`… |
 | Ví dụ | `run: echo "$NAME"` | `with: node-version: ${{ env.NODE_VERSION }}` |
 
-Quy tắc đơn giản cho track này: **trong `run`, đọc bằng `$TEN`**. Ngoài `run` (ví dụ input `with:` của action), dùng `${{ env.TEN }}`. [Chương 7](../../07-workflow-security/lessons/03-script-injection.md) giải thích vì sao thói quen này giúp tránh một lỗ hổng bảo mật.
+Quy tắc đơn giản cho track này: **trong `run`, đọc bằng `$TEN`**. Ngoài `run` (ví dụ input `with:` của action), dùng `${{ env.TEN }}`. [Chương 3 của track GitHub Actions trung cấp](/lessons/3d7bb23b-ac9d-4369-8e91-8d3111da2495) giải thích vì sao thói quen này giúp tránh một lỗ hổng bảo mật.
 
 ## 4. Biến cấu hình `vars`: giá trị nằm ngoài file workflow
 

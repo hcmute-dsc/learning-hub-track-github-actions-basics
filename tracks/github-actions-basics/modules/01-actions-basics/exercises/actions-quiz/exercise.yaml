@@ -38,7 +38,7 @@ spec:
         - "Không, máy ảo đã bị xóa sau khi job xong; lần này là máy mới"
         - "Còn, nếu dùng ubuntu-latest"
       answer: 1
-      explanation: "Runner do GitHub cấp bị xóa sau mỗi job. Muốn giữ file phải dùng cache hoặc artifact (chương 5)."
+      explanation: "Runner do GitHub cấp bị xóa sau mỗi job. Muốn giữ file phải dùng cache hoặc artifact (chương 1 của track GitHub Actions trung cấp)."
     - id: q5
       type: single
       prompt: "Job có 4 step, bị đỏ ở step 2. Bạn nên đọc log ở đâu trước?"

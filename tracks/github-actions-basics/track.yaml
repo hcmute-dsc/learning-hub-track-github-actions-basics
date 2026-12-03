@@ -5,31 +5,25 @@
 uid: 01a20b90-13dd-7f20-b216-bbb999843176
 slug: github-actions-basics
 title: "GitHub Actions cơ bản"
-summary: "Cho GitHub tự làm việc thay bạn: chạy test trên mỗi pull request, deploy portfolio lên GitHub Pages, giữ secret an toàn. Chương 1–4 là phần cơ bản. Chương 5–8 là phần trung cấp (matrix, cache, tái sử dụng, bảo mật workflow); dự án cuối dùng cả chương 6–7, nên học hết chương 7 trước khi làm. Dành cho người đã biết Git và GitHub. Muốn đi từ Actions tới Docker thì học track \"GitHub Actions và Docker\" (actions-docker)."
+summary: "Cho GitHub tự làm việc thay bạn: chạy test trên mỗi pull request, deploy portfolio lên GitHub Pages, giữ secret an toàn, rồi ráp tất cả trong một dự án cuối nhẹ. Dành cho người đã biết Git và GitHub. Học xong thì đi tiếp track \"GitHub Actions trung cấp\" (matrix, cache, tái sử dụng, bảo mật workflow), hoặc track \"GitHub Actions và Docker\" (actions-docker)."
 language: vi
 level: beginner
-estimatedHours: 23
+estimatedHours: 12
 tags: [github-actions, ci-cd, github-pages, devops, security]
 outcomes:
   - "Giải thích được event, workflow, job, step, runner, và đọc log để sửa một lần chạy bị đỏ"
   - "Tự động chạy test trên mỗi pull request, bắt buộc check qua ruleset, và deploy trang web tĩnh lên GitHub Pages"
   - "Dùng biến, secrets và environment có luật bảo vệ đúng chỗ, không để lộ secret ra log"
-  - "(Trung cấp, chương 5) Tăng tốc workflow bằng matrix, cache, artifact"
-  - "(Trung cấp, chương 6) Tái sử dụng bằng reusable workflow hoặc composite action"
-  - "(Trung cấp, chương 7) Viết workflow an toàn: permissions tối thiểu, ghim action bằng commit SHA và cập nhật bằng Dependabot, tránh script injection và pull_request_target"
-  - "(Trung cấp, chương 8) Dựng pipeline CI/CD hoàn chỉnh cho repo của mình, dùng cả chương 6–7, nộp bằng pull request và sửa theo nhận xét của mentor"
+  - "Ráp các phần trên thành quy trình cho repo của mình: kiểm tra trên PR, chặn merge khi đỏ, deploy từ main, nộp bằng pull request"
 maintainers: [github:TienNHM]
 license: CC-BY-SA-4.0
 # Thứ tự trên trang danh sách track (nhỏ đứng trước). Ngay sau track actions-docker (300).
 position: 310
-# Chương 1, 2 và một phần chương 7 lấy từ track actions-docker (cùng tác giả), viết lại và mở rộng.
+# Chương 1, 2 lấy từ track actions-docker (cùng tác giả), viết lại và mở rộng.
 source: { repo: hcmute-dsc/learning-hub-track-actions-docker, commit: 5fae2266646948785b32bc59b47276809792b75a }
 modules:
   - 01-actions-basics
   - 02-deploy-pages
   - 03-ci-tests
   - 04-variables-secrets
-  - 05-matrix-cache
-  - 06-reuse
-  - 07-workflow-security
-  - 08-final-project
+  - 05-final-project
