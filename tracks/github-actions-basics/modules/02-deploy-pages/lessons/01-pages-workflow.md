@@ -107,7 +107,7 @@ jobs:
 - `permissions` (*quyền*): mỗi job nhận một "chìa khóa" tạm thời tên `GITHUB_TOKEN` để làm việc với repo. `permissions` nói chìa khóa đó mở được những gì. Ở cấp workflow, ta chỉ cho đọc code (`contents: read`); job `build` dùng mức này. Job `deploy` ghi `permissions` riêng, **thay hẳn** mức của workflow:
   - `pages: write`: được ghi lên GitHub Pages;
   - `id-token: write`: được xin một "giấy tờ tùy thân" chứng minh lần deploy đến từ đúng workflow này, để Pages tin.
-  Job `deploy` không checkout nên không cần `contents: read`. [Chương 7](../../07-workflow-security/lessons/01-permissions-token.md) nói kỹ vì sao nên xin ít quyền nhất có thể.
+  Job `deploy` không checkout nên không cần `contents: read`. [Chương 3 của track GitHub Actions trung cấp](/lessons/178adbf7-679b-439e-af48-2f7ae7ca5da2) nói kỹ vì sao nên xin ít quyền nhất có thể.
 - Job `build` lấy code, đọc cấu hình Pages, rồi nén trang thành artifact.
 - `needs: build` (*cần*): job `deploy` **chờ** job `build` xong và chỉ chạy khi `build` xanh. Không có dòng này, hai job chạy song song ([chương 1](../../01-actions-basics/lessons/01-what-is-actions.md#4-workflow-job-step-lồng-nhau-thế-nào)) và `deploy` sẽ tìm artifact khi nó chưa có. [Bài sau](02-link-check.md#2-ba-job-nối-nhau-bằng-needs) dùng `needs` kỹ hơn.
 - `concurrency` (*đồng thời*): hai lần push liền nhau thì lần sau **chờ** lần trước deploy xong (`cancel-in-progress: false` = không hủy lần đang chạy). Mọi lần chạy cùng `group: pages` xếp hàng một.

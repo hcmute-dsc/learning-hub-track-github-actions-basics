@@ -313,28 +313,7 @@
   meaning: Luật bắt job dừng chờ một người được chỉ định bấm Approve; secret của environment chỉ tới runner sau đó.
   see: [protection rule]
 
-# Chương 5
-- term: matrix
-  literal: ma trận
-  meaning: Danh sách giá trị trong strategy; GitHub tạo một job riêng cho mỗi giá trị hoặc mỗi tổ hợp, chạy song song.
-  example: "node-version: [22, 24, 26]"
-  see: [strategy, fail-fast]
-
-- term: strategy
-  literal: chiến lược
-  meaning: Khóa của job mô tả cách tạo các bản của job, chứa matrix và fail-fast.
-  see: [matrix]
-
-- term: fail-fast
-  literal: hỏng thì dừng sớm
-  meaning: Mặc định bật; một job của matrix đỏ thì các job còn lại bị hủy. Đặt false để thấy đủ kết quả.
-  example: "fail-fast: false"
-  see: [matrix]
-
-- term: LTS
-  expansion: Long-Term Support
-  literal: hỗ trợ dài hạn
-  meaning: Phiên bản được sửa lỗi bảo mật trong nhiều năm; Node.js dùng các bản số chẵn làm LTS.
+# Từ của các chương đã chuyển sang track github-actions-intermediate mà bài ở đây vẫn dùng
 
 - term: cache
   literal: bộ nhớ đệm
@@ -352,16 +331,6 @@
   meaning: Chuỗi tính ra từ nội dung file, như dấu vân tay; đổi một ký tự là ra hash khác.
   example: "${{ hashFiles('**/package-lock.json') }}"
   see: [cache key, commit SHA]
-
-- term: cache hit
-  literal: trúng cache
-  meaning: Tìm thấy ngăn cache có key khớp chính xác và khôi phục nó.
-  see: [cache miss]
-
-- term: cache miss
-  literal: trượt cache
-  meaning: Không tìm thấy ngăn cache nào khớp; phải tải lại từ đầu, cuối job lưu ngăn mới.
-  see: [cache hit]
 
 - term: restore-keys
   literal: các khóa khôi phục
@@ -381,25 +350,12 @@
   example: "uses: actions/download-artifact@v8"
   see: [artifact, upload-artifact]
 
-- term: retention
-  literal: sự lưu giữ
-  meaning: Số ngày GitHub giữ artifact trước khi xóa, đặt bằng retention-days.
-  example: "retention-days: 7"
-  see: [artifact]
-
-- term: pipefail
-  literal: ống hỏng thì báo hỏng
-  meaning: Tùy chọn của bash làm cả dòng lệnh có ống | thất bại nếu một lệnh bất kỳ trong ống thất bại. GitHub chỉ bật nó khi step ghi rõ shell bash; mặc định thì không.
-  example: "npm test 2>&1 | tee test-report.txt"
-  see: [exit code]
-
 - term: always
   literal: luôn luôn
   meaning: Hàm dùng trong if để step vẫn chạy kể cả khi step trước đã đỏ.
   example: "if: always()"
   see: [if]
 
-# Chương 6
 - term: reusable workflow
   literal: workflow dùng lại được
   meaning: Workflow có on workflow_call, được workflow khác gọi ở cấp job như gọi hàm.
@@ -417,24 +373,6 @@
   meaning: Workflow chứa job có uses trỏ tới reusable workflow.
   see: [reusable workflow]
 
-- term: input
-  literal: đầu vào
-  meaning: Giá trị truyền vào action hoặc reusable workflow qua with, đọc bên trong bằng context inputs.
-  example: "${{ inputs.node-version }}"
-  see: [output]
-
-- term: output
-  literal: đầu ra
-  meaning: Giá trị một step, job hoặc action trả ra để chỗ khác đọc, ví dụ đường link trang sau khi deploy Pages.
-  example: "${{ steps.deployment.outputs.page_url }}"
-  see: [input]
-
-- term: DRY
-  expansion: Don't Repeat Yourself
-  literal: đừng lặp lại chính mình
-  meaning: Nguyên tắc viết một lần, dùng lại nhiều nơi, để khi sửa chỉ phải sửa một chỗ.
-  see: [reusable workflow, composite action]
-
 - term: composite action
   literal: action ghép
   meaning: Action tự viết bằng YAML, ghép nhiều step thành một; chạy trên runner của job gọi nó.
@@ -444,12 +382,6 @@
 - term: action.yml
   literal: file mô tả action
   meaning: File định nghĩa một action, gồm name, description, inputs và runs.
-  see: [composite action]
-
-- term: shell
-  literal: vỏ
-  meaning: Chương trình đọc và chạy lệnh, như bash hay PowerShell. Trong composite action, mỗi step run phải ghi shell.
-  example: "shell: bash"
   see: [composite action]
 
 - term: Marketplace
@@ -486,7 +418,6 @@
   example: ".github/dependabot.yml"
   see: [pin]
 
-# Chương 7
 - term: GITHUB_TOKEN
   literal: token của GitHub
   meaning: Token GitHub tự tạo cho mỗi job, chỉ dùng cho repo hiện tại, quyền theo permissions, hết hạn khi job xong.
@@ -497,24 +428,6 @@
   literal: đặc quyền tối thiểu
   meaning: Nguyên tắc mỗi job chỉ có đúng quyền cần cho việc của nó, để lỡ bị lợi dụng thì thiệt hại nhỏ nhất.
   see: [permissions, GITHUB_TOKEN]
-
-- term: gh
-  expansion: GitHub CLI
-  literal: giao diện dòng lệnh của GitHub
-  meaning: Lệnh gh làm việc với GitHub từ terminal; có sẵn trên runner, đọc token từ biến GH_TOKEN.
-  example: "gh pr comment \"$PR_NUMBER\" --body \"Cảm ơn bạn!\""
-
-- term: OIDC
-  expansion: OpenID Connect
-  literal: kết nối danh tính mở
-  meaning: Chuẩn chung để chứng minh danh tính. Với id-token write, job xin GitHub một giấy có chữ ký nói nó là workflow nào của repo nào; bên nhận kiểm tra chữ ký rồi tin, không cần cất mật khẩu lâu dài.
-  example: "permissions: { id-token: write }"
-  see: [permissions, GITHUB_TOKEN]
-
-- term: lint
-  literal: xơ vải, gỡ xơ vải
-  meaning: Chạy công cụ đọc code (không chạy nó) để tìm lỗi và chỗ viết sai quy ước, như actionlint với file workflow.
-  see: [actionlint]
 
 - term: fork
   literal: rẽ nhánh
@@ -546,7 +459,6 @@
   meaning: Đoạn lệnh độc mà kẻ tấn công chở theo, ví dụ lệnh gửi token đi nơi khác.
   see: [script injection]
 
-# Chương 8
 - term: pipeline
   literal: đường ống
   meaning: Chuỗi bước tự động nối nhau từ lúc có thay đổi tới lúc thay đổi đến tay người dùng, như test rồi deploy.

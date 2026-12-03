@@ -69,7 +69,7 @@ Làm trong repo `diem-trung-binh` (cần quyền admin, repo của bạn thì b�
 - Check chỉ hiện trong ô tìm khi nó đã chạy ít nhất một lần gần đây. Vì thế phải làm [bài trước](02-ci-workflow.md) xong rồi mới bật ruleset.
 - Tên check là tên **job** (`test`), không phải tên file (`ci.yml`) hay tên workflow (`CI`). Đổi tên job sau này thì phải sửa ruleset.
 - Mục **Bypass list** (*danh sách được vượt luật*) để trống: kể cả bạn, chủ repo, cũng phải theo luật (lần chạy thử xác nhận: push thẳng của chủ repo cũng bị từ chối). Đừng tự thêm mình vào đó: luật có ý nghĩa khi áp cho mọi người.
-- Tên check là tên job ở **bất kỳ** workflow nào. Nếu hai workflow cùng có job tên `test`, check nào xanh cũng làm luật hài lòng. Đặt tên job khác nhau để luật kiểm tra đúng thứ bạn muốn ([chương 5](../../05-matrix-cache/lessons/01-matrix.md#5-sai-lầm-thường-gặp-required-check-biến-mất) có ví dụ).
+- Tên check là tên job ở **bất kỳ** workflow nào. Nếu hai workflow cùng có job tên `test`, check nào xanh cũng làm luật hài lòng. Đặt tên job khác nhau để luật kiểm tra đúng thứ bạn muốn ([chương 1 của track GitHub Actions trung cấp](/lessons/163ea4c8-e0a9-4f70-9750-df4c1ac6abc6#5-sai-lầm-thường-gặp-required-check-biến-mất) có ví dụ).
 
 ## 4. Thử lại
 

@@ -53,7 +53,7 @@ Cài xong, **đóng terminal và mở lại** để terminal thấy lệnh mới
 
 ### Docker (không bắt buộc)
 
-Chỉ dùng để chạy **actionlint** ([chương 1, bài 3](../modules/01-actions-basics/lessons/03-read-the-log.md#7-bắt-lỗi-trước-khi-push) và [chương 7](../modules/07-workflow-security/lessons/03-script-injection.md#5-để-máy-bắt-giúp-actionlint)) trên máy. Không có Docker thì bỏ qua: extension VS Code đủ cho track, và mentor có thể chạy actionlint giúp bạn. Đã có Docker Desktop (ví dụ từ track Docker của CLB) thì dùng luôn.
+Chỉ dùng để chạy **actionlint** ([chương 1, bài 3](../modules/01-actions-basics/lessons/03-read-the-log.md#7-bắt-lỗi-trước-khi-push) và [chương 3 của track GitHub Actions trung cấp](/lessons/3d7bb23b-ac9d-4369-8e91-8d3111da2495#5-để-máy-bắt-giúp-actionlint)) trên máy. Không có Docker thì bỏ qua: extension VS Code đủ cho track, và mentor có thể chạy actionlint giúp bạn. Đã có Docker Desktop (ví dụ từ track Docker của CLB) thì dùng luôn.
 
 ## 3. Tự kiểm tra
 
