@@ -1,6 +1,6 @@
 # Chương (module). Đặc tả: CONTENT-SPECIFICATION §3.2
 uid: 01a239c0-5c61-7b54-81fc-6410c21e475c
-slug: final-project
+slug: portfolio-project
 title: "Dự án cuối: portfolio có quy trình"
 summary: "Ráp chương 1–4 vào repo portfolio của bạn: kiểm tra link trên mỗi pull request, ruleset chặn merge khi đỏ, deploy chỉ từ main, tên site lấy từ biến cấu hình, README có badge. Nộp bằng pull request, mentor chấm theo rubric."
 lessons:
